@@ -1,0 +1,122 @@
+{
+  "ortam_dogrulama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "bagimlilik_kontrolu.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "veri_bilimi_hazirlik.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "jupyter_ortam_kontrolu.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "vscode_dogrulama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "OrtamDogrulamaUygulamasi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_007.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_008.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_009.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_010.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_011.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_012.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_013.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_014.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_015.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_016.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_017.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_018.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_019.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_020.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_021.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_022.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "OrtamKontrol.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ortam_kontrol.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  }
+}

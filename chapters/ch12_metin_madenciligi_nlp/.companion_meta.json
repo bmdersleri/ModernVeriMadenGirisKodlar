@@ -1,0 +1,62 @@
+{
+  "metin_temizleme_tokenization.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "tfidf_vektorleme.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "kosinus_benzerligi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "duygu_analizi_boru_hatti.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch12_metin_madenciligi_nlp_snippet_005.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch12_metin_madenciligi_nlp_snippet_006.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch12_metin_madenciligi_nlp_snippet_007.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch12_metin_madenciligi_nlp_snippet_008.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch12_metin_madenciligi_nlp_snippet_009.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ChapterMiniApp.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "DuyguHata.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "DuyguDuzeltildi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "kmeans_temel.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "dirsek_yontemi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "silhouette_skoru.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "hiyerarsik_dendrogram.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "dbscan_gurultu.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "telco_churn_segmentasyon.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ChapterMiniApp.py": {
+    "role": "solution",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_008.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_009.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_010.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_011.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_012.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_013.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_014.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_015.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_016.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_017.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_018.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_019.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_020.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_021.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_022.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_023.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_024.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_025.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_026.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_027.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "KumelemeHatali.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "KumelemeDuzeltilmis.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  }
+}

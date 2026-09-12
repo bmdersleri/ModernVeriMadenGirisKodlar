@@ -1,0 +1,52 @@
+{
+  "ch13_kara_kutu_model.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch13_kara_kutu_onem.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch13_shap_global_aciklama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch13_shap_yerel_aciklama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch13_lime_tahmin_aciklama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch13_shap_lime_karsilastirma.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ChapterMiniApp.py": {
+    "role": "solution",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch13_aciklanabilir_yapay_zeka_xai_snippet_008.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch13_aciklanabilir_yapay_zeka_xai_snippet_009.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "HataAyiklama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  }
+}

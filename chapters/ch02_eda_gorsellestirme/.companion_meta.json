@@ -1,0 +1,57 @@
+{
+  "01_veri_kumesini_tanima.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch02_eda_gorsellestirme_snippet_001.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "02_dagilim_analizi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch02_eda_gorsellestirme_snippet_002.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "03_carpiklik_incelemesi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "04_korelasyon_analizi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch02_eda_gorsellestirme_snippet_003.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "05_kutu_grafigi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "06_korelasyon_isi_haritasi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ChapterMiniApp.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "07_eda_hata_ayiklama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  }
+}
