@@ -1,2 +1,2 @@
-# Yanlış: pos_label belirtilmeden churn=0 kodlanmışsa yanlış sınıf ölçülür
-kesinlikDegeri = precision_score(yTest, tahminEtiketleri)
+# Doğru: scikit-learn'de daima (y_true, y_pred) sırası kullanılır
+karmasiklikMatrisi = confusion_matrix(yTest, tahminEtiketleri)

@@ -1,3 +1,4 @@
-# Yanlis yorum: "Gini 0.48 oldugu icin model %48 basarili" gibi bir sonuc cikarmak
-gini_degeri = gini_hesapla([40, 60])
-print(f"Model basari orani: %{gini_degeri * 100}")  # KAVRAMSAL HATA
+# Parça: Karar Ağacı Kurulumu kodunun değişkenlerini kullanır.
+# Yanlış: hiçbir sınırlama yok, ağaç aşırı büyüyecek
+model = DecisionTreeClassifier(random_state=42)
+model.fit(X_egitim, y_egitim)

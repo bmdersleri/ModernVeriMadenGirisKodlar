@@ -21,4 +21,7 @@ plt.xlabel("Haftalık çalışma saati")
 plt.ylabel("Sıklık")
 plt.show()
 
-# Çıktı: Pozitif çarpıklık; ortalama medyandan büyüktür.
+# Çıktı:
+# Çarpıklık: 2.54
+# Ortalama: 10.40
+# Medyan: 8.50

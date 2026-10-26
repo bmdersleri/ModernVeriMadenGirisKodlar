@@ -4,6 +4,11 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "n_init_etkisi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "dirsek_yontemi.py": {
     "role": "example",
     "validation_mode": "runnable",
@@ -24,33 +29,28 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "k_uzaklik_grafigi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "anomali_tespiti.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "telco_churn_segmentasyon.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ChapterMiniApp.py": {
+  "elle_kmeans_dogrulama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "kumeleme_analizi_miniapp.py": {
     "role": "solution",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch07_kumeleme_analizi_snippet_008.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch07_kumeleme_analizi_snippet_009.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch07_kumeleme_analizi_snippet_010.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch07_kumeleme_analizi_snippet_011.py": {
-    "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
@@ -134,12 +134,22 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "KumelemeHatali.py": {
+  "ch07_kumeleme_analizi_snippet_028.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "KumelemeDuzeltilmis.py": {
+  "ch07_kumeleme_analizi_snippet_029.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_030.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch07_kumeleme_analizi_snippet_031.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

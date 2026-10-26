@@ -8,6 +8,6 @@ import pandas as pd
 print("Python sürümü:", sys.version.split()[0])
 print("pandas sürümü:", pd.__version__)
 
-# Çıktı:
-# Python sürümü: 3.12.x
-# pandas sürümü: 2.x.x
+# Çıktı (örnek çalıştırma; sürümler kuruluma göre değişir):
+# Python sürümü: 3.13.15
+# pandas sürümü: 3.1.0

@@ -1,2 +1,3 @@
-# Doğru: hangi sınıfın "pozitif" (ilgi çeken sınıf) olduğu açıkça belirtilmeli
-kesinlikDegeri = precision_score(yTest, tahminEtiketleri, pos_label=1)
+# Yanlış: sadece accuracy'e bakarak modeli üretime almak
+if accuracy_score(yTest, tahmin) > 0.90:
+    print("Model üretime hazır")

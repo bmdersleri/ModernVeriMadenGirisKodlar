@@ -1,3 +1,4 @@
-# Yanlış dosya adı: pandas.py
-import pandas as pd
-# Çıktı: Yerel dosya gerçek paketi gölgeleyebilir.
+# Doğru: VS Code'da .venv yorumlayıcısı seçilir.
+import sys
+print(sys.executable)
+# Çıktı: C:\Users\ogrenci\vm-proje\.venv\Scripts\python.exe

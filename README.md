@@ -7,6 +7,7 @@ Bu depo, **Modern Veri Madenciliğine Giriş** kitabındaki tüm kod örneklerin
 
 ## Depo Yapısı
 
+- `datasets/`: Kitabın kayıtlı sentetik veri kümeleri (`registry.yaml`).
 - `chapters/`: Bölüm bazlı organize edilmiş laboratuvar projeleri.
   - `chapters/<bölüm>/examples/`: Bağımsız, çalışan kod örnekleri.
   - `chapters/<bölüm>/labs/starter/`: Alıştırma başlangıç kodları (öğrencinin çözmesi için).
@@ -16,9 +17,9 @@ Bu depo, **Modern Veri Madenciliğine Giriş** kitabındaki tüm kod örneklerin
 ## Hızlı Başlangıç
 
 ### Gereksinimler
-- Node.js (v20+ veya v24 LTS)
-- TypeScript (`npm install -g typescript` veya yerel paketler)
-- Python 3.11+ (Python bölümleri için)
+- Python 3.12 veya üstü (kitaptaki kodlar Python 3.13 ile denenmiştir)
+- Paketler: `uv add pandas numpy scikit-learn imbalanced-learn xgboost lightgbm optuna shap lime mlxtend matplotlib seaborn jupyterlab ipykernel` (ayrıntı: Ek B) ya da `pip install -r requirements.txt`
+- Veri kümeleri `datasets/` klasöründedir; kodlar bu klasörü bulundukları klasörden yukarı doğru arar.
 
 ### Doğrulama ve Test
 Depodaki tüm çalışan kodları yerel makinenizde test etmek için:

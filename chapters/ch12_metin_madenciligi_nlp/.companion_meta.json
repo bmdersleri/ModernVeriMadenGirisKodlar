@@ -19,7 +19,7 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ch12_metin_madenciligi_nlp_snippet_005.py": {
+  "duygu_katsayilar_ve_capraz_dogrulama.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
@@ -40,6 +40,11 @@
     "expected_error": false
   },
   "ch12_metin_madenciligi_nlp_snippet_009.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch12_metin_madenciligi_nlp_snippet_010.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

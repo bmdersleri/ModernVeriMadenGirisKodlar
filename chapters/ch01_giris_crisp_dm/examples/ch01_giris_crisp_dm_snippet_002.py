@@ -4,3 +4,6 @@
 
 enYuksekSatis = 250
 print("Her gün 250 ürün hazırlanmalıdır.")
+
+# Çıktı:
+# Her gün 250 ürün hazırlanmalıdır.

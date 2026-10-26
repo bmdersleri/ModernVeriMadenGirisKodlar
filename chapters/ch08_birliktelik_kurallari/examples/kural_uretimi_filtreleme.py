@@ -1,57 +1,32 @@
-# market_basket_analiz.py — Blok 6: Kural üretimi ve kaldırağa göre filtreleme
-# (Bolumun bagimsiz calisabilmesi icin islemMatrisi burada tekrar olusturulur)
-import pandas as pd
-from mlxtend.preprocessing import TransactionEncoder
-
-islemListesi = [
-    ["ekmek", "sut", "yumurta"],
-    ["ekmek", "tereyagi"],
-    ["sut", "yumurta", "peynir"],
-    ["ekmek", "sut", "tereyagi", "yumurta"],
-    ["peynir", "yumurta"],
-    ["ekmek", "sut"],
-    ["ekmek", "tereyagi", "recel"],
-    ["sut", "yumurta"],
-    ["ekmek", "sut", "yumurta", "peynir"],
-    ["tereyagi", "recel"],
-    ["ekmek", "tereyagi", "sut"],
-    ["yumurta", "peynir", "sut"],
-    ["ekmek", "sut", "yumurta"],
-    ["ekmek", "recel"],
-    ["sut", "peynir"],
-    ["ekmek", "sut", "yumurta", "tereyagi"],
-    ["yumurta", "sut"],
-    ["ekmek", "tereyagi"],
-]
-
-urunKodlayici = TransactionEncoder()
-kodlanmisDizi = urunKodlayici.fit(islemListesi).transform(islemListesi)
-islemMatrisi = pd.DataFrame(kodlanmisDizi, columns=urunKodlayici.columns_)
-
+# kural_uretimi_filtreleme.py — Blok 6: Kural üretimi ve lift'e göre filtreleme
 from mlxtend.frequent_patterns import association_rules, fpgrowth
+
+from market_basket_onehot import islemMatrisi
 
 sikKumeler = fpgrowth(islemMatrisi, min_support=0.2, use_colnames=True)
 
 # min_threshold, metric parametresine göre yorumlanır; burada güven eşiği.
-kurallar = association_rules(
-    sikKumeler, metric="confidence", min_threshold=0.5, num_itemsets=len(islemListesi)
-)
+kurallar = association_rules(sikKumeler, metric="confidence", min_threshold=0.5)
 print(f"Toplam üretilen kural sayısı: {len(kurallar)}")
-# Çıktı: Toplam üretilen kural sayısı: 13
 
-# Yalnızca gerçekten anlamlı (kaldıracı 1'in belirgin üzerinde) kuralları tut.
+# Yalnızca bağımsızlıktan belirgin biçimde sapan (lift'i 1'in belirgin
+# üzerinde olan) kuralları tut; eşit lift'te güveni yüksek olan önce gelir.
 anlamliKurallar = kurallar[kurallar["lift"] > 1.1].sort_values(
-    "lift", ascending=False
+    ["lift", "confidence"], ascending=False
 )
-print(
-    anlamliKurallar[
-        ["antecedents", "consequents", "support", "confidence", "lift"]
-    ].head(5)
-)
-# Çıktı (kaldırağa göre azalan sırada ilk 5 kural, sütunlar kısaltılmış):
-#                   antecedents            consequents  ...  confidence      lift
-#   frozenset({yumurta, ekmek})       frozenset({sut})  ...    1.000000  1.500000
-#           frozenset({peynir})   frozenset({yumurta})  ...    0.800000  1.440000
-#            frozenset({ekmek})  frozenset({tereyagi})  ...    0.545455  1.402597
-#        frozenset({tereyagi})     frozenset({ekmek})  ...    0.857143  1.402597
-#          frozenset({yumurta})       frozenset({sut})  ...    0.900000  1.350000
+print(f"lift > 1.1 olan kural sayısı: {len(anlamliKurallar)}")
+
+# frozenset sütunlarını okunaklı ve kararlı bir metne çeviriyoruz.
+tablo = anlamliKurallar[["support", "confidence", "lift"]].round(3)
+tablo.insert(0, "sonuc", anlamliKurallar["consequents"].map(sorted).map(", ".join))
+tablo.insert(0, "oncul", anlamliKurallar["antecedents"].map(sorted).map(", ".join))
+print(tablo.head(5).to_string(index=False))
+# Çıktı:
+# Toplam üretilen kural sayısı: 13
+# lift > 1.1 olan kural sayısı: 9
+#          oncul    sonuc  support  confidence  lift
+# ekmek, yumurta      sut    0.278       1.000 1.500
+#         peynir  yumurta    0.222       0.800 1.440
+#       tereyagi    ekmek    0.333       0.857 1.403
+#          ekmek tereyagi    0.333       0.545 1.403
+#        yumurta      sut    0.500       0.900 1.350

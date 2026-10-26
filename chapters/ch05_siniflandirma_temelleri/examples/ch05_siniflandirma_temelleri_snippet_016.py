@@ -1,3 +1,6 @@
-# Dogru: test verisine sadece transform uygulanir, egitim verisinin
-# istatistikleri kullanilir
-X_test_olcekli = olcekleyici.transform(X_test)
+# Parça: kNN Mesafe Metriği ve k Seçimi kodunun değişkenlerini kullanır.
+# Doğru: önce StandardScaler ile ölçekleme yapılır, sonra eğitim yapılır
+olcekleyici = StandardScaler()
+X_egitim_olcekli = olcekleyici.fit_transform(X_egitim)
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_egitim_olcekli, y_egitim)

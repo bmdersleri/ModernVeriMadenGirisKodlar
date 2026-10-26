@@ -18,8 +18,8 @@ ogrenci_verisi = pd.DataFrame({
 korelasyon_matrisi = ogrenci_verisi.corr(numeric_only=True)
 
 sns.heatmap(korelasyon_matrisi, annot=True, cmap="coolwarm",
-            vmin=-1, vmax=1, fmt=".2f")
+            vmin=-1, vmax=1, fmt=".3f")
 plt.title("Öğrenci değişkenleri korelasyon ısı haritası")
 plt.show()
 
-# Çıktı: Çalışma saati ile not arasında pozitif ilişki görünür.
+# Çıktı: Katsayıları üç basamakla yazılmış 4 × 4 ısı haritası (Şekil 2.7).

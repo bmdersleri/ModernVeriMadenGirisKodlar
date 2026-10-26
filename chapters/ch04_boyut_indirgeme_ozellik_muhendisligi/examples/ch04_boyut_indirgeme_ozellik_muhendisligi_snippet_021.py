@@ -1,5 +1,4 @@
-# YANLIŞ: yalnızca 20 örnekli küçük bir veri kümesinde varsayılan
-# perplexity=30 kullanılıyor
-kucukVeri = veri[:20]
-tsneModeli = TSNE(n_components=2, perplexity=30, random_state=42)
-izdusum = tsneModeli.fit_transform(kucukVeri)  # uyarı/anlamsız sonuç
+# YANLIŞ: t-SNE nesnesinde transform metodu yok, bu kod hata fırlatır
+tsneModeli = TSNE(n_components=2, random_state=42)
+egitimIzdusumu = tsneModeli.fit_transform(egitimVerisi)
+yeniIzdusum = tsneModeli.transform(yeniMusteriVerisi)  # AttributeError

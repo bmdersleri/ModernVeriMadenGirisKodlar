@@ -1,5 +1,7 @@
-# Yanlış: Metin karşılaştırması sürüm mantığını güvenilir yansıtmaz.
-python_surumu = "3.9"
-print(python_surumu >= "3.12")
+# Doğru: Sürüm ve yorumlayıcı yolu birlikte raporlanır.
+import sys
+print(sys.version)
+print(sys.executable)
 
-# Çıktı: Yanıltıcı sonuç üretilebilir.
+# Çıktı: 3.13.15 (main, Aug 14 2026, 15:36:10) [MSC v.1944 64 bit (AMD64)]
+# Çıktı: C:\Users\ogrenci\vm-proje\.venv\Scripts\python.exe

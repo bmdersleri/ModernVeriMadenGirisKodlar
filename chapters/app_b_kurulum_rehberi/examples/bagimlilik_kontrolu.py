@@ -21,6 +21,3 @@ if len(bulunan_paketler) == len(paket_adlari):
     print("Bağımlılık denetimi başarılı.")
 else:
     print("Eksik paketleri 'uv add' ile kurun.")
-
-# Çıktı: pandas: 2.x.x
-# Çıktı: Bağımlılık denetimi başarılı.

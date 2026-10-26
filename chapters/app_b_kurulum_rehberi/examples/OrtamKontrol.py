@@ -13,4 +13,4 @@ if musteri_cercevesi["ayrildi_mi"].all() == [0, 1]:
     print("Hedef değerler uygun")
 print("Yorumlayıcı: " + aktif_ortam)
 
-# Çıktı: Program hata üretir.
+# Çıktı: ModuleNotFoundError: No module named 'panda'

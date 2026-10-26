@@ -1,7 +1,6 @@
 # File: kvkk_veri_minimizasyonu.py
 from dataclasses import dataclass, asdict
 
-# Dataclass Python 3.7 ile standartlaşmıştır.
 # Gereksiz kişisel alanlar model kaydına aktarılmaz.
 # Telefon numarası yalnızca maskelenmiş biçimde gösterilir.
 
@@ -15,7 +14,7 @@ class GuvenliMusteriKaydi:
 def telefonu_maskele(telefon_no: str) -> str:
     return "*" * max(0, len(telefon_no) - 4) + telefon_no[-4:]
 
-def modeli_icin_sadeleştir(ham_kayit: dict) -> dict:
+def model_icin_sadelestir(ham_kayit: dict) -> dict:
     guvenli_kayit = GuvenliMusteriKaydi(
         musteri_kodu=ham_kayit["musteri_kodu"],
         aylik_ucret=ham_kayit["aylik_ucret"],
@@ -31,6 +30,8 @@ ham_kayit = {
     "aylik_ucret": 79.9,
     "sozlesme_suresi": 18,
 }
-print(modeli_icin_sadeleştir(ham_kayit))
-# Çıktı: {'musteri_kodu': 'M-1042', 'aylik_ucret': 79.9, ...}
-# Çıktı: Ad soyad alanı model kaydına alınmamıştır.
+guvenli = model_icin_sadelestir(ham_kayit)
+for alan, deger in guvenli.items():
+    print(f"{alan}: {deger}")
+if "ad_soyad" not in guvenli:
+    print("Ad soyad alanı model kaydına alınmamıştır.")

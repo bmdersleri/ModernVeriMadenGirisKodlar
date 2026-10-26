@@ -1,3 +1,3 @@
-# Yanlis: alan bilgisi sorgulanmadan tum aykirilar silinir
+# Yanlış: alan bilgisi sorgulanmadan tüm aykırılar silinir
 temizVeri = aylikFaturaVerisi[~aykiriMaske]
-# 480.00 gercek bir kurumsal musteri olabilir
+# 480.00 gerçek bir kurumsal müşteri olabilir

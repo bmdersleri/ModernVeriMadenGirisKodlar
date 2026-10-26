@@ -1,3 +1,4 @@
-# Yanlis: oznitelikler farkli olceklerde, aylik_fatura mesafeye haksiz baskin cikar
-model = KNeighborsClassifier(n_neighbors=5)
-model.fit(X_egitim, y_egitim)  # X_egitim olceklenmemis
+# Parça: Gini ve Entropi Karşılaştırması kodundaki gini_hesapla'yı kullanır.
+# Yanlış yorum: "Gini 0.48 olduğu için model %48 başarılı" sonucunu çıkarmak
+gini_degeri = gini_hesapla([40, 60])
+print(f"Model başarı oranı: %{gini_degeri * 100}")  # KAVRAMSAL HATA

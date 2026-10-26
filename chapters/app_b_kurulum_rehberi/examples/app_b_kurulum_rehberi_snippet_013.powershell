@@ -1,0 +1,3 @@
+# Windows PowerShell
+uv add pandas numpy scikit-learn imbalanced-learn xgboost lightgbm optuna `
+    shap lime mlxtend matplotlib seaborn jupyterlab ipykernel

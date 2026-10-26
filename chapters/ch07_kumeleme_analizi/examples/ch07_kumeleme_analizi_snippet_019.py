@@ -1,5 +1,3 @@
-# Dogru: once standartlastir, sonra eps degerini k-distance grafigiyle sec
-from sklearn.preprocessing import StandardScaler
-olceklenmisVeri = StandardScaler().fit_transform(hamVeri)
-dbscanModeli = DBSCAN(eps=0.3, min_samples=5)
-dbscanModeli.fit(olceklenmisVeri)
+# Parça: birlesmeMatrisi, 5000 noktalı bir verinin linkage çıktısıdır.
+# Doğru: kesme modu ile son N birleşmeyi göster
+dendrogram(birlesmeMatrisi, truncate_mode="lastp", p=20)

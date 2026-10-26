@@ -1,4 +1,4 @@
-# File: DuyguDuzeltildi.python
+# File: DuyguDuzeltildi.py
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 # Metinler açık bir liste içinde tutulur.
@@ -11,4 +11,4 @@ vektorlestirici = TfidfVectorizer(stop_words=list(durak_kelimeler))
 matris = vektorlestirici.fit_transform(yorumlar)
 
 print(matris[0].toarray())
-# Çıktı: İlk yorumun TF-IDF vektörü yazdırılır.
+# Çıktı: [[0.         0.70710678 0.         0.70710678]]

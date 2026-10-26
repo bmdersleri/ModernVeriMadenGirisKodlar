@@ -2,4 +2,4 @@
 import sys
 print(f"Aktif yorumlayıcı: {sys.executable}")
 
-# Çıktı: Proje ortamındaki python yolu görünür.
+# Çıktı: Aktif yorumlayıcı: C:\Users\ogrenci\vm-proje\.venv\Scripts\python.exe

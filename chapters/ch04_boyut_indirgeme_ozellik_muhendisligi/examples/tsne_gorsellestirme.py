@@ -36,4 +36,4 @@ eksenler[1].set_title("t-SNE - 2 Boyutlu İzdüşüm (perplexity=30)")
 
 plt.tight_layout()
 plt.savefig("pca_tsne_karsilastirma.png")
-# Çıktı: pca_tsne_karsilastirma.png dosyasına iki kümenin ayrımı kaydedildi
+print("Grafik kaydedildi: pca_tsne_karsilastirma.png")

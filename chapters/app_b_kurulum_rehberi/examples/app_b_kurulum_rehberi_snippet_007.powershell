@@ -1,0 +1,4 @@
+# Seçenek 1: resmî kurulum betiği
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+# Seçenek 2: winget paket yöneticisi
+winget install --id=astral-sh.uv -e

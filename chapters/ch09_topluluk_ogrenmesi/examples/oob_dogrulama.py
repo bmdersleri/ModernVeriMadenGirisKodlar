@@ -32,6 +32,6 @@ print(f"CV hesaplama süresi : {cvSuresi:.2f} saniye")
 
 # Çıktı:
 # OOB skoru          : 0.899
-# OOB hesaplama süresi: 0.28 saniye
+# OOB hesaplama süresi: 0.27 saniye
 # 5-katlamalı CV ort.: 0.896
-# CV hesaplama süresi : 1.35 saniye
+# CV hesaplama süresi : 1.33 saniye

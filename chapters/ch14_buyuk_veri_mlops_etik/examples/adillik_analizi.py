@@ -2,28 +2,39 @@
 from collections import defaultdict
 
 # Her kayıt tahmin, gerçek etiket ve grup içerir.
-# Olumlu karar oranı grup bazında hesaplanır.
-# Hata oranı farkı insan incelemesi için raporlanır.
+# Olumlu karar: tahmin = 1 (müşteri elde tutma teklifi alır).
+# Gruplar sıralı gezilir; çıktı her çalıştırmada aynı sırada gelir.
 
 def guvenli_oran(pay: int, payda: int) -> float:
     return pay / payda if payda else 0.0
 
 def adillik_raporu_uret(kayitlar) -> None:
-    grup_ozetleri = defaultdict(lambda: {"toplam": 0, "olumlu": 0, "hata": 0})
+    grup_ozetleri = defaultdict(
+        lambda: {"toplam": 0, "olumlu": 0, "hata": 0, "pozitif": 0, "dogru_pozitif": 0}
+    )
 
     for kayit in kayitlar:
         ozet = grup_ozetleri[kayit["grup"]]
         ozet["toplam"] += 1
         ozet["olumlu"] += int(kayit["tahmin"] == 1)
         ozet["hata"] += int(kayit["tahmin"] != kayit["gercek"])
+        if kayit["gercek"] == 1:
+            ozet["pozitif"] += 1
+            ozet["dogru_pozitif"] += int(kayit["tahmin"] == 1)
 
-    for grup, ozet in grup_ozetleri.items():
+    oranlar = {}
+    for grup in sorted(grup_ozetleri):
+        ozet = grup_ozetleri[grup]
         olumlu_oran = guvenli_oran(ozet["olumlu"], ozet["toplam"])
+        dpo = guvenli_oran(ozet["dogru_pozitif"], ozet["pozitif"])
         hata_orani = guvenli_oran(ozet["hata"], ozet["toplam"])
-        print(f"{grup}: olumlu={olumlu_oran:.2f}, hata={hata_orani:.2f}")
+        oranlar[grup] = (olumlu_oran, dpo)
+        print(f"{grup}: olumlu={olumlu_oran:.2f}, DPO={dpo:.2f}, hata={hata_orani:.2f}")
 
-    # Çıktı: A: olumlu=0.67, hata=0.33
-    # Çıktı: B: olumlu=0.33, hata=0.00
+    delta_dp = oranlar["A"][0] - oranlar["B"][0]
+    delta_eo = oranlar["A"][1] - oranlar["B"][1]
+    print(f"Demografik eşitlik farkı (A - B): {delta_dp:.2f}")
+    print(f"Fırsat eşitliği farkı (A - B): {delta_eo:.2f}")
 
 ornek_kayitlar = [
     {"grup": "A", "tahmin": 1, "gercek": 1},

@@ -1,4 +1,4 @@
-# File: ChapterMiniApp.python
+# File: ChapterMiniApp.py
 from dataclasses import dataclass
 from statistics import mean
 from datetime import datetime, timezone
@@ -35,10 +35,10 @@ class ChurnIzlemeSistemi:
         return fark > self.kayma_esigi
 
     def adillik_kontrolu(self) -> None:
-        for grup in {"A", "B"}:
+        # Gruplar kayıtlardan türetilir ve sıralanır; küme sırası çalıştırmadan
+        # çalıştırmaya değişebileceği için çıktı sırası sorted() ile sabitlenir.
+        for grup in sorted({k["grup"] for k in self.tahmin_kayitlari}):
             grup_kayitlari = [k for k in self.tahmin_kayitlari if k["grup"] == grup]
-            if not grup_kayitlari:
-                continue
             hata = sum(k["tahmin"] != k["gercek"] for k in grup_kayitlari)
             olumlu = sum(k["tahmin"] == 1 for k in grup_kayitlari)
             print(

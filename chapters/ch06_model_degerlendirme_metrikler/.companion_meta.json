@@ -24,7 +24,22 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "sinif_orani_duyarliligi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "regresyon_metrikleri.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "kfold_capraz_dogrulama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "pipeline_capraz_dogrulama.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
@@ -34,23 +49,8 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ModelDegerlendirmeMiniApp.py": {
+  "churn_model_degerlendirme_miniapp.py": {
     "role": "solution",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch06_model_degerlendirme_metrikler_snippet_009.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch06_model_degerlendirme_metrikler_snippet_010.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch06_model_degerlendirme_metrikler_snippet_011.py": {
-    "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
@@ -109,7 +109,27 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ChurnDegerlendirme.py": {
+  "ch06_model_degerlendirme_metrikler_snippet_023.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch06_model_degerlendirme_metrikler_snippet_024.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch06_model_degerlendirme_metrikler_snippet_025.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch06_model_degerlendirme_metrikler_snippet_026.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch06_model_degerlendirme_metrikler_snippet_027.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

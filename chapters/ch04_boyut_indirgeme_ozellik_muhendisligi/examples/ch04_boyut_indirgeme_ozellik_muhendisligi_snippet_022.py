@@ -1,4 +1,4 @@
-# DOĞRU: perplexity, örnek sayısından küçük olacak şekilde ayarlanır
-kucukVeri = veri[:20]
-tsneModeli = TSNE(n_components=2, perplexity=5, random_state=42)
-izdusum = tsneModeli.fit_transform(kucukVeri)
+# DOĞRU: yeni veri için görselleştirme gerekiyorsa tüm veri (eski+yeni) birlikte
+# yeniden fit_transform edilmeli; model girdisi gerekiyorsa PCA tercih edilmeli
+tumVeri = np.vstack([egitimVerisi, yeniMusteriVerisi])
+tsneIzdusumTumu = TSNE(n_components=2, random_state=42).fit_transform(tumVeri)

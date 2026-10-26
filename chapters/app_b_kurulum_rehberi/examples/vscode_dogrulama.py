@@ -13,6 +13,3 @@ if ".venv" in sys.executable.lower():
     print("VS Code proje ortamını kullanıyor.")
 else:
     print("Yorumlayıcı seçimini kontrol edin.")
-
-# Çıktı: VS Code yorumlayıcısı: .../.venv/.../python
-# Çıktı: VS Code proje ortamını kullanıyor.

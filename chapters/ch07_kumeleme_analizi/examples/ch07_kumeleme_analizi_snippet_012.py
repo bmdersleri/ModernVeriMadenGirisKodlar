@@ -1,4 +1,6 @@
-# Yanlis: standartlastirilmamis veri uzerinde dirsek analizi
-for kDegeri in range(1, 11):
-    model = KMeans(n_clusters=kDegeri, n_init=10)
-    model.fit(hamVeri)  # olcek sorunlu
+# Parça: hamVeri, aylık ücret ve hizmet sayısı sütunlu bir tablodur.
+# Yanlış: ölçek farkı uzaklığı çarpıtıyor
+from sklearn.cluster import KMeans
+kumeleme = KMeans(n_clusters=3)
+# aylik_ucret (0-500) ile hizmet_sayisi (0-10) aynı ağırlıkta değil
+kumeleme.fit(hamVeri)

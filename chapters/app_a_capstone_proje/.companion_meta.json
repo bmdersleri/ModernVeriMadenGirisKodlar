@@ -39,22 +39,37 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "app_a_capstone_proje_snippet_009.py": {
+  "sorumlu_dagitim_denetimi.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "app_a_capstone_proje_snippet_010.py": {
+  "lime_shap_karsilastirma.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "app_a_capstone_proje_snippet_011.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
+  "ChurnHata.py": {
+    "role": "starter",
+    "validation_mode": "review_only",
+    "expected_error": true
   },
   "app_a_capstone_proje_snippet_012.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_a_capstone_proje_snippet_013.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_a_capstone_proje_snippet_014.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_a_capstone_proje_snippet_015.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

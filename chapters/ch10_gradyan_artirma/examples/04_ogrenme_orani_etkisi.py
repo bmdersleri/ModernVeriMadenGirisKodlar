@@ -10,7 +10,7 @@ egitimX, dogrulamaX, egitimY, dogrulamaY = train_test_split(
     ozellikMatrisi, hedefEtiket, test_size=0.25, random_state=42
 )
 
-# Farkli ogrenme oranlarini deniyoruz; agac sayisi sabit tutuluyor
+# Farklı öğrenme oranlarını deniyoruz; ağaç sayısı sabit tutuluyor
 ogrenmeOraniListesi = [0.01, 0.05, 0.1, 0.3, 0.5]
 sonucListesi = []
 
@@ -21,15 +21,8 @@ for oran in ogrenmeOraniListesi:
     )
     model.fit(egitimX, egitimY)
 
-    # AUC skoru, olasilik tahminleri uzerinden hesaplanir
+    # AUC skoru, olasılık tahminleri üzerinden hesaplanır
     olasilikTahmini = model.predict_proba(dogrulamaX)[:, 1]
     aucSkoru = roc_auc_score(dogrulamaY, olasilikTahmini)
     sonucListesi.append((oran, aucSkoru))
-    print(f"learning_rate={oran:<5} -> dogrulama AUC={aucSkoru:.4f}")
-
-# Cikti:
-# learning_rate=0.01  -> dogrulama AUC=0.9261
-# learning_rate=0.05  -> dogrulama AUC=0.9625
-# learning_rate=0.1   -> dogrulama AUC=0.9713
-# learning_rate=0.3   -> dogrulama AUC=0.9711
-# learning_rate=0.5   -> dogrulama AUC=0.9693
+    print(f"learning_rate={oran:<5} -> doğrulama AUC={aucSkoru:.4f}")

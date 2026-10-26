@@ -1,3 +1,5 @@
+import pandas as pd
+
 # Hatalı: Bölüm adları histogramda sayısal dağılım gibi ele alınır.
 # plt.hist(ogrenci_verisi["bolum"])
 

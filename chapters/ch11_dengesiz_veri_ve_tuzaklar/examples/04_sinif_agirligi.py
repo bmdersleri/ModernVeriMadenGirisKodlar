@@ -1,14 +1,19 @@
-# Dosya: ch11_sinif_agirligi.py
-# Amaç: SMOTE yerine sınıf ağırlığıyla temel karşılaştırma yapmak.
-# Ağırlık, azınlık sınıfı hatasını daha maliyetli kabul eder.
-# Çıktı: Recall artabilir; precision düşebilir.
+# Dosya: 04_sinif_agirligi.py
+# Amaç: Ağırlıksız model, sınıf ağırlığı ve SMOTE'u aynı test kümesinde karşılaştırmak.
+# Ağırlık, azınlık sınıfı hatasını daha maliyetli kabul eder; yeni satır üretmez.
+# Taban çizgisi: rastgele sıralamanın PR-AUC'si test kümesinin pozitif oranıdır.
 
 from pathlib import Path
 
 import pandas as pd
+from imblearn.over_sampling import SMOTE
+from imblearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import average_precision_score
+from sklearn.metrics import (
+    average_precision_score, precision_score, recall_score, roc_auc_score
+)
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
 
 
 def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
@@ -32,14 +37,28 @@ egitim_ozellikleri, test_ozellikleri, egitim_hedefi, test_hedefi = train_test_sp
     ozellikler, hedef, test_size=0.30, stratify=hedef, random_state=42
 )
 
-agirlikli_model = LogisticRegression(
-    class_weight="balanced", max_iter=1000, random_state=42
-)
-agirlikli_model.fit(egitim_ozellikleri, egitim_hedefi)
-agirlikli_olasiliklar = agirlikli_model.predict_proba(test_ozellikleri)[:, 1]
+modeller = {
+    "Ağırlıksız": LogisticRegression(max_iter=1000, random_state=42),
+    "class_weight": LogisticRegression(
+        class_weight="balanced", max_iter=1000, random_state=42
+    ),
+    "SMOTE Pipeline": Pipeline(steps=[
+        ("olcekleme", StandardScaler()),
+        ("smote", SMOTE(random_state=42)),
+        ("model", LogisticRegression(max_iter=1000, random_state=42)),
+    ]),
+}
 
-from sklearn.metrics import average_precision_score
-agirlikli_prauc = average_precision_score(test_hedefi, agirlikli_olasiliklar)
-
-print(f"Ağırlıklı model PR-AUC: {agirlikli_prauc:.3f}")
-# Çıktı: Ağırlıklı model PR-AUC: 0.xxx
+print(f"{'Yaklaşım':<15}{'PR-AUC':>8}{'ROC-AUC':>9}{'Duyarlılık':>12}"
+      f"{'Kesinlik':>10}{'İşaretlenen':>13}")
+for ad, model in modeller.items():
+    model.fit(egitim_ozellikleri, egitim_hedefi)
+    olasilik = model.predict_proba(test_ozellikleri)[:, 1]
+    tahmin = model.predict(test_ozellikleri)  # varsayılan eşik 0,5
+    print(f"{ad:<15}"
+          f"{average_precision_score(test_hedefi, olasilik):>8.3f}"
+          f"{roc_auc_score(test_hedefi, olasilik):>9.3f}"
+          f"{recall_score(test_hedefi, tahmin):>12.3f}"
+          f"{precision_score(test_hedefi, tahmin, zero_division=0):>10.3f}"
+          f"{int(tahmin.sum()):>13d}")
+print(f"Rastgele sıralamanın PR-AUC tabanı: {test_hedefi.mean():.3f}")

@@ -1,0 +1,104 @@
+# Modern Veri Madenciliğine Giriş — Veri Kümesi Kaydı
+#
+# Kural: Bölüm kodu bu dosyada kayıtlı olmayan bir veri kümesi kullanmamalıdır
+# (bkz. prompts/default_chapter.md, madde 4). Yeni bir veri kümesi eklerken
+# source_url, license ve used_by alanlarını doldurun.
+
+datasets:
+  - id: telco_churn_synthetic
+    title: Telco Churn (sentetik, yazar tarafından üretilmiş)
+    description: >
+      2000 kurgusal müşteri; tenure, Contract, InternetService, TeknikDestek,
+      MonthlyCharges, TotalCharges, Churn sütunları. Gerçek bir Kaggle Telco
+      Churn veri kümesine dayanmaz — lisans belirsizliği ve tekrar
+      üretilebilirlik nedeniyle terk edildi. Şema, yaygın açık Telco Churn
+      veri kümelerine benzetilmiştir; değerler `datasets/generate_telco_synthetic.py`
+      ile üretilen, sözleşme/tenure/ücrete bağlı bir lojistik risk modeliyle
+      kalibre edilmiş sentetik verilerdir (churn oranı ~%27). Ek A capstone
+      projesinin ve ch07'nin segmentasyon mini-projesinin birincil veri
+      kaynağıdır.
+    candidate_sources: []
+    license: "Yok — sentetik, yazar tarafından oluşturuldu; lisans sorunu yok."
+    generator_script: datasets/generate_telco_synthetic.py
+    local_path: datasets/telco_churn_synthetic.csv
+    sha256: b522990b1e66edd6b144657280df505b2dcc2aed0be867176793655cbf1f7720
+    used_by:
+      - app_a_capstone_proje
+      - ch07_kumeleme_analizi  # temel algoritma sklearn_builtin ile ogretilir,
+                               # mini_project bu veriye uygulanarak capstone'a baglanir
+
+  - id: telco_churn_synthetic_severe
+    title: Telco Churn (sentetik, şiddetli dengesizlik varyantı)
+    description: >
+      Aynı şema ve üretim mantığı (`generate_telco_synthetic.py`) ile, farklı
+      bir tohum ve hedef oranla üretilmiş 2000 kurgusal müşteri; churn oranı
+      kasıtlı olarak ~%6-7'ye kalibre edilmiştir. ch11'in "yüksek doğruluk
+      azınlık sınıfını gizleyebilir" ve SMOTE/class_weight karşılaştırma
+      örnekleri, telco_churn_synthetic'in ~%27'lik oranıyla değil, bu daha
+      şiddetli dengesizlikle çalışır — aksi hâlde bölümün pedagojik amacı
+      (şiddetli sınıf dengesizliği) zayıflar.
+    candidate_sources: []
+    license: "Yok — sentetik, yazar tarafından oluşturuldu; lisans sorunu yok."
+    generator_script: datasets/generate_telco_synthetic.py
+    local_path: datasets/telco_churn_synthetic_severe.csv
+    sha256: 825592ed0cd1c57751e39d2f5fd164014daa2dda83efd4e735ed5d0f88809d28
+    used_by:
+      - ch11_dengesiz_veri_ve_tuzaklar
+
+  - id: sklearn_builtin
+    title: scikit-learn gömülü veri kümeleri (iris, wine, breast_cancer, digits)
+    description: >
+      sklearn.datasets ile lisans veya indirme derdi olmadan doğrudan
+      yüklenebilen küçük, iyi bilinen örnek veri kümeleri.
+    candidate_sources:
+      - https://scikit-learn.org/stable/datasets/toy_dataset.html
+    license: BSD-3-Clause (scikit-learn paketiyle birlikte dağıtılır)
+    local_path: null  # kod içinde load_* fonksiyonlarıyla anında üretilir
+    used_by:
+      - ch05_siniflandirma_temelleri
+      - ch06_model_degerlendirme_metrikler
+      - ch07_kumeleme_analizi
+
+  - id: seaborn_builtin
+    title: seaborn gömülü veri kümeleri (penguins, tips, titanic, diamonds)
+    description: >
+      seaborn.load_dataset ile internet erişimi olduğunda indirilen; EDA ve
+      görselleştirme örnekleri için uygun küçük veri kümeleri.
+    candidate_sources:
+      - https://github.com/mwaskom/seaborn-data
+    license: "Depo bazında değişir — CC0 (penguins) ağırlıklı; kullanılan her
+      set için GitHub deposundaki lisansı kontrol edin."
+    local_path: null
+    used_by:
+      - ch02_eda_gorsellestirme
+      - ch03_veri_on_isleme
+      - ch04_boyut_indirgeme_ozellik_muhendisligi
+
+  - id: market_basket_teaching
+    title: El ile hesaplanabilir sentetik pazar sepeti örneği
+    description: >
+      ch08 için Telco Churn (tek satır = tek müşteri) yerine gerçek
+      tekrarlanan-işlem yapısına ihtiyaç duyulduğundan, yazar tarafından
+      oluşturulan ~15-20 işlemlik küçük bir market sepeti örneği (ekmek,
+      süt, yumurta vb.) kullanılır. Kod içinde doğrudan bir Python listesi/
+      DataFrame olarak tanımlanır; ayrı bir dosya veya dış kaynak GEREKMEZ.
+      Öğrencinin destek/güven/kaldıraç değerlerini elle doğrulayabilmesi
+      amaçlanır (bkz. prompts/default_chapter.md).
+    candidate_sources: []
+    license: "Yok — sentetik, yazar tarafından oluşturuldu; lisans sorunu yok."
+    local_path: null
+    sha256: null
+    used_by:
+      - ch08_birliktelik_kurallari
+
+  - id: text_sentiment_sample
+    title: Duygu analizi / metin madenciliği örnek veri kümesi
+    description: >
+      ch12 için Türkçe veya İngilizce, açık lisanslı küçük bir duygu analizi
+      veri kümesi gerekiyor; henüz seçilmedi.
+    candidate_sources: []
+    license: "SEÇİLMEDİ"
+    local_path: datasets/text_sentiment.csv
+    sha256: null
+    used_by:
+      - ch12_metin_madenciligi_nlp

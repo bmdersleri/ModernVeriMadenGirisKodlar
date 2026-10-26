@@ -14,7 +14,7 @@ ozniteliklerHam = temelSinyal @ karisimMatrisi + rastgeleUretici.normal(
     scale=0.5, size=(500, 12)
 )
 
-# 1) Ölçekleme: PCA, ölçek farklarına duyarlıdır, standardizasyon zorunludur
+# 1) Ölçekleme: PCA ölçek farklarına duyarlıdır; birimler farklıysa standardize et
 olcekleyici = StandardScaler()
 ozniteliklerOlcekli = olcekleyici.fit_transform(ozniteliklerHam)
 

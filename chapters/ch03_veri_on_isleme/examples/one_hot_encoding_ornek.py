@@ -1,28 +1,32 @@
 import pandas as pd
 from sklearn.preprocessing import OneHotEncoder
 
-# Uc farkli kategori iceren sozlesme turu sutunu
+# Üç farklı kategori içeren sözleşme türü sütunu
 sozlesmeVerisi = pd.DataFrame(
-    {"sozlesmeTuru": ["Aylik", "Bir Yillik", "Iki Yillik", "Aylik"]}
+    {"sozlesmeTuru": ["Aylık", "Bir Yıllık", "İki Yıllık", "Aylık"]}
 )
 
-# handle_unknown="ignore": egitimde gorulmemis kategoriyle karsilasilirsa hata vermez
+# handle_unknown="ignore": eğitimde görülmemiş kategoriyle karşılaşılırsa hata vermez
 encoder = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
 kodlanmisVeri = encoder.fit_transform(sozlesmeVerisi)
 
-# Kodlanmis sutun adlari get_feature_names_out() ile okunabilir hale getiriliyor
+# Kodlanmış sütun adları get_feature_names_out() ile okunabilir hâle getiriliyor
 sutunAdlari = encoder.get_feature_names_out(["sozlesmeTuru"])
-print("Kodlanmis sutunlar:", list(sutunAdlari))
+print("Kodlanmış sütunlar:")
+print(", ".join(sutunAdlari))
 print(pd.DataFrame(kodlanmisVeri, columns=sutunAdlari))
 
-# Egitimde gorulmemis bir kategori (Ozel Anlasma) transform sirasinda tum sifir uretir
-yeniVeri = pd.DataFrame({"sozlesmeTuru": ["Ozel Anlasma"]})
+# Eğitimde görülmemiş bir kategori (Özel Anlaşma) transform sırasında tüm sıfır üretir
+yeniVeri = pd.DataFrame({"sozlesmeTuru": ["Özel Anlaşma"]})
 print("\nBilinmeyen kategori sonucu:", encoder.transform(yeniVeri))
 
-# Cikti:
-# Kodlanmis sutunlar: ['sozlesmeTuru_Aylik', 'sozlesmeTuru_Bir Yillik',
-# 'sozlesmeTuru_Iki Yillik']
-#    sozlesmeTuru_Aylik  sozlesmeTuru_Bir Yillik  sozlesmeTuru_Iki Yillik
+# Çıktı:
+# Kodlanmış sütunlar:
+# sozlesmeTuru_Aylık, sozlesmeTuru_Bir Yıllık, sozlesmeTuru_İki Yıllık
+#    sozlesmeTuru_Aylık  sozlesmeTuru_Bir Yıllık  sozlesmeTuru_İki Yıllık
 # 0                 1.0                      0.0                      0.0
-# ...
+# 1                 0.0                      1.0                      0.0
+# 2                 0.0                      0.0                      1.0
+# 3                 1.0                      0.0                      0.0
+#
 # Bilinmeyen kategori sonucu: [[0. 0. 0.]]

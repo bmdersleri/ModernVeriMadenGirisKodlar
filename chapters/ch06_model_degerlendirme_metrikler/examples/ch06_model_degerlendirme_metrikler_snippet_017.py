@@ -1,2 +1,2 @@
-# Yanlış: roc_curve, 0/1 sınıf etiketleriyle çağrılmış — eğri anlamsızlaşır
-fprDegerleri, tprDegerleri, _ = roc_curve(yTest, model.predict(xTest))
+# Doğru: ilgi çeken (pozitif) sınıf açıkça belirtilir
+kesinlikDegeri = precision_score(yTestMetin, tahminMetin, pos_label="Evet")

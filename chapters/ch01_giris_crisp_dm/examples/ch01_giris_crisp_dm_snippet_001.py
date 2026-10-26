@@ -17,3 +17,4 @@ print(urunOrtalamalari)
 # urun
 # Kahve      97.5
 # Sandvic    36.5
+# Name: satis_adedi, dtype: float64

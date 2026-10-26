@@ -1,2 +1,2 @@
-# Yanlis: analiz yapilmadan dogrudan silme
-temizVeri = musteriVerisi.dropna()  # kac satir kaybedildigi bilinmiyor
+# Yanlış: analiz yapılmadan doğrudan silme
+temizVeri = musteriVerisi.dropna()  # kaç satır kaybedildiği bilinmiyor

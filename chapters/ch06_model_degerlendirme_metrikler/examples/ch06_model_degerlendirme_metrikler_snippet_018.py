@@ -1,2 +1,2 @@
-# Doğru: eğri çizimi için sürekli olasılık skorları gerekir
-fprDegerleri, tprDegerleri, _ = roc_curve(yTest, model.predict_proba(xTest)[:, 1])
+# Yanlış: üç sınıflı churn riski probleminde average belirtilmezse hata verir
+f1Degeri = f1_score(yTest, tahmin)

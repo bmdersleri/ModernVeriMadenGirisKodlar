@@ -1,20 +1,18 @@
-# File: HataAyiklama.python
-# Model örneklenir ve eğitim verisiyle eğitilir.
-# Tek müşteri DataFrame biçiminde seçilir.
-# Olasılık doğru sınıf indeksinden alınır.
+# File: HataAyiklama.py
+# Bu kod, yerel açıklama hazırlarken çeşitli mantık ve tür hataları içerir.
 
 import shap
 from sklearn.ensemble import RandomForestClassifier
 
-model = RandomForestClassifier(n_estimators=100, random_state=42)
+from ch13_kara_kutu_model import egitim_hedefi, egitim_ozellikleri, test_ozellikleri
+
+model = RandomForestClassifier
 model.fit(egitim_ozellikleri, egitim_hedefi)
 
-musteri = test_ozellikleri.iloc[[0]]
-olasilik = model.predict_proba(musteri)[0, 1]
+musteri = test_ozellikleri.iloc[0]
+olasilik = model.predict_proba(musteri)[1]
 
 aciklayici = shap.TreeExplainer(model)
 degerler = aciklayici.shap_values(musteri)
-
-print(f"Olasılık: %{olasilik * 100:.1f}")
-
-# Çıktı: Olasılık: %72.4
+print(f"Olasılık: {tahmin_olasiligi}")
+# Çıktı: AttributeError: 'DataFrame' object has no attribute '_validate_params'

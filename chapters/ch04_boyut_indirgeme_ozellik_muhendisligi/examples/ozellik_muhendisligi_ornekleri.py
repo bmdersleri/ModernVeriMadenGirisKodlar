@@ -36,7 +36,7 @@ print(musteriVerisi[[
 ]])
 # Çıktı:
 #   musteriId  musteriKidemAy  ucretOraniAylikToplam  hizmetUcretEtkilesimi
-# 0      M001              16               0.083333                   196.5
-# 1      M002              36               0.027767                   539.4
-# 2      M003               2               0.333333                    90.0
-# 3      M004              42               0.019237                   882.0
+# 0      M001              16               0.083333                  196.5
+# 1      M002              36               0.027767                  539.4
+# 2      M003               2               0.333333                   90.0
+# 3      M004              42               0.019237                  882.0

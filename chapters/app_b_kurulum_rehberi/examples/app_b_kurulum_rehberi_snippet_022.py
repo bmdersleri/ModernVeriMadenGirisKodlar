@@ -1,3 +1,4 @@
-# Doğru dosya adı: musteri_analizi.py
+# Yanlış dosya adı: pandas.py
 import pandas as pd
-# Çıktı: Gerçek pandas paketi içe aktarılır.
+# Sonuç: Python önce betiğin klasörüne bakar; yerel pandas.py gerçek paketi
+# gölgeler ve pd.DataFrame gibi adlar AttributeError verir.

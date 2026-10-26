@@ -1,7 +1,6 @@
-# File: ChapterMiniApp.python
-# Telco Churn tahminini SHAP ve LIME ile açıklayan mini uygulamadır.
-# Program hata durumlarında kullanıcıya anlaşılır mesaj verir.
-# Çıktılar, müşteri temsilcisinin karar sürecine destek olur.
+# File: ChapterMiniApp.py
+# Churn tahminini SHAP ve LIME ile açıklayan, bağımsız çalışan mini uygulamadır.
+# Veri, bölümün ortak verisiyle aynı ayarlarla üretilir.
 
 import pandas as pd
 import shap
@@ -10,26 +9,25 @@ from sklearn.datasets import make_classification
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
+OZELLIK_ADLARI = ["tenure", "MonthlyCharges", "TotalCharges"]
+
 
 class ChurnAciklamaUygulamasi:
-    def __init__(self, rastgele_durum=42):
+    def __init__(self, rastgele_durum=42, oneri_esigi=0.60):
         self.rastgele_durum = rastgele_durum
+        self.oneri_esigi = oneri_esigi
         self.model = RandomForestClassifier(
-            n_estimators=200,
-            random_state=42
+            n_estimators=200, random_state=rastgele_durum
         )
 
     def veri_hazirla(self):
-        # Veri kümesi sentetiktir; gerçek Telco Churn verisinin istatistiksel
-        # özelliklerini yansıtacak şekilde üretilir.
+        # Sentetik veri; ölçekleme bölümün ilk kod bloğuyla aynıdır.
         ozellik_matrisi, hedef_dizisi = make_classification(
             n_samples=400, n_features=3, n_informative=3, n_redundant=0,
             n_clusters_per_class=1, weights=[0.75, 0.25],
             random_state=self.rastgele_durum
         )
-        ozellikler = pd.DataFrame(
-            ozellik_matrisi, columns=["tenure", "MonthlyCharges", "TotalCharges"]
-        )
+        ozellikler = pd.DataFrame(ozellik_matrisi, columns=OZELLIK_ADLARI)
         ozellikler["tenure"] = (
             ozellikler["tenure"] * 12 + 36
         ).clip(1, 72).round(0)
@@ -39,83 +37,62 @@ class ChurnAciklamaUygulamasi:
         ozellikler["TotalCharges"] = (
             ozellikler["TotalCharges"] * 500 + 2000
         ).clip(0, None).round(2)
-        hedef = pd.Series(hedef_dizisi, name="Churn")
+        return ozellikler, pd.Series(hedef_dizisi, name="Churn")
 
-        return ozellikler, hedef
+    def olasiliklar(self, dizi):
+        return self.model.predict_proba(pd.DataFrame(dizi, columns=OZELLIK_ADLARI))
 
-    def calistir(self):
+    def calistir(self, test_sirasi=0):
         ozellikler, hedef = self.veri_hazirla()
-
-        egitim_ozellikleri, test_ozellikleri, egitim_hedefi, test_hedefi = (
-            train_test_split(
-                ozellikler,
-                hedef,
-                test_size=0.25,
-                stratify=hedef,
-                random_state=42
-            )
+        egitim_x, test_x, egitim_y, _ = train_test_split(
+            ozellikler, hedef, test_size=0.25, stratify=hedef,
+            random_state=self.rastgele_durum
         )
+        self.model.fit(egitim_x, egitim_y)
 
-        self.model.fit(egitim_ozellikleri, egitim_hedefi)
-        secili_musteri = test_ozellikleri.iloc[[0]]
+        secili_musteri = test_x.iloc[[test_sirasi]]
         ayrilma_olasiligi = self.model.predict_proba(secili_musteri)[0, 1]
 
-        shap_aciklayici = shap.TreeExplainer(self.model)
-        shap_degerleri = shap_aciklayici.shap_values(secili_musteri)
-
-        if isinstance(shap_degerleri, list):
-            katkilar = shap_degerleri[1][0]
-        else:
-            katkilar = shap_degerleri[0, :, 1]
-
+        shap_aciklamasi = shap.Explainer(self.model)(secili_musteri)[0, :, 1]
         shap_tablosu = pd.DataFrame({
-            "özellik": secili_musteri.columns,
-            "değer": secili_musteri.iloc[0].values,
-            "SHAP katkısı": katkilar
+            "özellik": OZELLIK_ADLARI,
+            "değer": shap_aciklamasi.data,
+            "SHAP katkısı": shap_aciklamasi.values.round(3)
         }).sort_values("SHAP katkısı", ascending=False)
 
         lime_aciklayici = LimeTabularExplainer(
-            training_data=egitim_ozellikleri.values,
-            feature_names=egitim_ozellikleri.columns.tolist(),
+            training_data=egitim_x.values,
+            feature_names=OZELLIK_ADLARI,
             class_names=["Ayrılmayacak", "Ayrılacak"],
             mode="classification",
-            random_state=42
+            random_state=self.rastgele_durum
         )
-
         lime_sonucu = lime_aciklayici.explain_instance(
-            secili_musteri.iloc[0].values,
-            self.model.predict_proba,
-            num_features=3
+            secili_musteri.iloc[0].values, self.olasiliklar, num_features=3
         )
 
-        print("\n--- Telco Churn XAI Raporu ---")
+        print(f"--- Churn XAI raporu: veri satırı {secili_musteri.index[0]} ---")
         print(f"Ayrılma olasılığı: %{ayrilma_olasiligi * 100:.1f}")
+        print(f"SHAP temel değeri: {shap_aciklamasi.base_values:.3f}")
         print("\nSHAP katkıları:")
         print(shap_tablosu.to_string(index=False))
         print("\nLIME açıklaması:")
         for kural, agirlik in lime_sonucu.as_list():
             print(f"- {kural}: {agirlik:.3f}")
 
-        if ayrilma_olasiligi >= 0.60:
-            print(
-                "\nÖneri: Müşteri için kişiselleştirilmiş elde tutma "
-                "teklifi hazırlanmalı."
-            )
+        if ayrilma_olasiligi >= self.oneri_esigi:
+            print("\nÖneri: Müşteri için kişiselleştirilmiş elde tutma "
+                  "teklifi hazırlanmalı.")
         else:
             print("\nÖneri: Müşteri rutin izleme listesinde tutulmalı.")
 
 
 def main():
     try:
-        uygulama = ChurnAciklamaUygulamasi()
-        uygulama.calistir()
+        ChurnAciklamaUygulamasi().calistir()
     except ValueError as hata:
         print(f"Veri işleme hatası: {hata}")
 
 
 if __name__ == "__main__":
     main()
-
-# Çıktı: Ayrılma olasılığı: %94.5
-# Çıktı: SHAP ve LIME açıklamaları listelenir.
-# Çıktı: Kişiselleştirilmiş elde tutma önerisi üretilir.

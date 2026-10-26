@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from sklearn.datasets import make_classification
 from sklearn.ensemble import RandomForestClassifier
 
-# Churn benzeri, anlamlı isimlendirilmiş öznitelikler
+# Okunabilirlik için churn benzeri adlar (sütunlar sentetiktir, anlamları yoktur)
 oznitelikIsimleri = [
     "musteriSuresi_ay", "aylikUcret", "toplamUcret", "sozlesmeTipi",
     "internetHizi", "destekCagriSayisi", "faturaOdemeGecikmesi",
@@ -36,3 +36,4 @@ print(onemSkorlari.round(3))
 # toplamUcret             0.121
 # aylikUcret              0.055
 # sozlesmeTipi            0.048
+# dtype: float64

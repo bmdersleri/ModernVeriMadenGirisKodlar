@@ -99,7 +99,17 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "ch03_veri_on_isleme_snippet_021.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "OnIslemeMiniUygulama.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "OnIslemeDuzeltilmis.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

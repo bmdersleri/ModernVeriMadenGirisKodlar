@@ -1,24 +1,25 @@
-# File: ChapterMiniApp.python
+# Dosya: ChapterMiniApp.py
 import numpy as np
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.naive_bayes import GaussianNB
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score
 
 
 class ChurnSiniflandiriciKarsilastirici:
-    """Karar agaci, kNN ve Naive Bayes'i ayni veri kumesinde karsilastiran
-    mini uygulama."""
+    """Dört sınıflandırıcıyı aynı veri kümesinde karşılaştıran mini uygulama."""
 
     def __init__(self, rastgele_tohum=99):
         self.rastgele_tohum = rastgele_tohum
         self.modeller = {}
-        self.sonuclar = {}
+        self.cv_sonuclari = {}
 
     def veri_uret(self, ornek_sayisi=300):
-        # Sentetik churn veri kumesi: sozlesme_suresi, aylik_fatura, sikayet_sayisi
+        # Sentetik churn verisi: sozlesme_suresi, aylik_fatura, sikayet_sayisi
         np.random.seed(self.rastgele_tohum)
         sozlesme_suresi = np.random.randint(1, 60, ornek_sayisi)
         aylik_fatura = np.random.uniform(20, 150, ornek_sayisi)
@@ -36,8 +37,8 @@ class ChurnSiniflandiriciKarsilastirici:
         ).astype(float)
         return self
 
-    def veriyi_bol_ve_olcekle(self):
-        # Egitim/test ayrimi ve kNN icin olcekleme
+    def veriyi_bol(self):
+        # Test kümesi en başta ayrılır ve seçim bitene kadar kullanılmaz
         X_egitim, X_test, y_egitim, y_test = train_test_split(
             self.oznitelik_matrisi,
             self.churn_etiketi,
@@ -46,62 +47,64 @@ class ChurnSiniflandiriciKarsilastirici:
         )
         self.X_egitim, self.X_test = X_egitim, X_test
         self.y_egitim, self.y_test = y_egitim, y_test
-
-        olcekleyici = StandardScaler()
-        self.X_egitim_olcekli = olcekleyici.fit_transform(X_egitim)
-        self.X_test_olcekli = olcekleyici.transform(X_test)
         return self
 
-    def modelleri_egit(self):
-        # Uc algoritmayi da egitip sonuclari sozlukte tutuyoruz
-        self.modeller["karar_agaci"] = DecisionTreeClassifier(
-            max_depth=5, min_samples_leaf=8, random_state=self.rastgele_tohum
-        )
-        self.modeller["karar_agaci"].fit(self.X_egitim, self.y_egitim)
-
-        self.modeller["knn"] = KNeighborsClassifier(n_neighbors=7, metric="euclidean")
-        self.modeller["knn"].fit(self.X_egitim_olcekli, self.y_egitim)
-
-        self.modeller["naive_bayes"] = GaussianNB()
-        self.modeller["naive_bayes"].fit(self.X_egitim, self.y_egitim)
+    def modelleri_tanimla(self):
+        # Ölçeğe duyarlı modeller ölçekleyiciyle birlikte Pipeline içinde tutulur;
+        # böylece çapraz doğrulamanın her katında ölçekleyici yeniden öğrenilir
+        tohum = self.rastgele_tohum
+        self.modeller = {
+            "karar_agaci": DecisionTreeClassifier(
+                max_depth=5, min_samples_leaf=8, random_state=tohum
+            ),
+            "knn": Pipeline([
+                ("olcekleme", StandardScaler()),
+                ("knn", KNeighborsClassifier(n_neighbors=7)),
+            ]),
+            "naive_bayes": GaussianNB(),
+            "lojistik_regresyon": Pipeline([
+                ("olcekleme", StandardScaler()),
+                ("lojistik", LogisticRegression(random_state=tohum)),
+            ]),
+        }
         return self
 
-    def degerlendir(self):
-        # Her model icin dogru veri temsiliyle test dogrulugu hesaplaniyor
-        self.sonuclar["karar_agaci"] = accuracy_score(
-            self.y_test, self.modeller["karar_agaci"].predict(self.X_test)
+    def capraz_dogrula(self, kat_sayisi=5):
+        # Seçim yalnızca eğitim kümesindeki çapraz doğrulama skoruna dayanır
+        for model_adi, model in self.modeller.items():
+            skorlar = cross_val_score(
+                model, self.X_egitim, self.y_egitim, cv=kat_sayisi
+            )
+            self.cv_sonuclari[model_adi] = (skorlar.mean(), skorlar.std())
+        return self
+
+    def secileni_test_et(self):
+        # Test kümesine yalnızca seçilen model için ve bir kez bakılır
+        self.secilen_model = max(
+            self.cv_sonuclari, key=lambda ad: self.cv_sonuclari[ad][0]
         )
-        self.sonuclar["knn"] = accuracy_score(
-            self.y_test, self.modeller["knn"].predict(self.X_test_olcekli)
-        )
-        self.sonuclar["naive_bayes"] = accuracy_score(
-            self.y_test, self.modeller["naive_bayes"].predict(self.X_test)
-        )
-        return self.sonuclar
+        model = self.modeller[self.secilen_model]
+        model.fit(self.X_egitim, self.y_egitim)
+        self.test_dogrulugu = accuracy_score(self.y_test, model.predict(self.X_test))
+        return self
 
     def rapor_yazdir(self):
-        print("=== Churn Siniflandirici Karsilastirma Raporu ===")
-        for model_adi, dogruluk in sorted(
-            self.sonuclar.items(), key=lambda ogeler: ogeler[1], reverse=True
+        print("=== Churn sınıflandırıcı karşılaştırma raporu ===")
+        print("5 katlı çapraz doğrulama (yalnızca eğitim kümesi):")
+        for model_adi, (ortalama, sapma) in sorted(
+            self.cv_sonuclari.items(), key=lambda oge: oge[1][0], reverse=True
         ):
-            print(f"{model_adi:15s}: {dogruluk:.3f}")
-        en_iyi_model = max(self.sonuclar, key=self.sonuclar.get)
-        print(f"\nEn yuksek dogruluga sahip model: {en_iyi_model}")
+            print(f"  {model_adi:20s}: {ortalama:.3f} ± {sapma:.3f}")
+        print(f"\nSeçilen model: {self.secilen_model}")
+        print(f"Test doğruluğu (tek kez): {self.test_dogrulugu:.3f}")
 
 
 def main():
-    # Uygulamanin ana akisi: veri uret -> bol/olcekle -> egit -> degerlendir -> raporla
+    # Akış: veri üret -> böl -> tanımla -> çapraz doğrula -> test et -> raporla
     uygulama = ChurnSiniflandiriciKarsilastirici(rastgele_tohum=99)
-    uygulama.veri_uret(ornek_sayisi=300).veriyi_bol_ve_olcekle().modelleri_egit()
-    uygulama.degerlendir()
-    uygulama.rapor_yazdir()
+    uygulama.veri_uret(ornek_sayisi=300).veriyi_bol().modelleri_tanimla()
+    uygulama.capraz_dogrula().secileni_test_et().rapor_yazdir()
 
 
 if __name__ == "__main__":
     main()
-# Çıktı: === Churn Siniflandirici Karsilastirma Raporu ===
-# Çıktı: karar_agaci    : 0.789
-# Çıktı: knn            : 0.789
-# Çıktı: naive_bayes    : 0.744
-# Çıktı:
-# Çıktı: En yuksek dogruluga sahip model: karar_agaci

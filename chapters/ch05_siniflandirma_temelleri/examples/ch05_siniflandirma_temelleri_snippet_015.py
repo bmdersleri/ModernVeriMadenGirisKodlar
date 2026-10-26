@@ -1,3 +1,4 @@
-# Yanlis: test verisine de fit_transform uygulamak veri sizintisina (data
-# leakage) yol acar
-X_test_olcekli = olcekleyici.fit_transform(X_test)
+# Parça: kNN Mesafe Metriği ve k Seçimi kodunun değişkenlerini kullanır.
+# Yanlış: öznitelikler farklı ölçeklerde, aylik_fatura mesafede ağır basar
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(X_egitim, y_egitim)  # X_egitim ölçeklenmemiş

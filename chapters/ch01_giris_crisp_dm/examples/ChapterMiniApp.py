@@ -1,7 +1,7 @@
-# File: ChapterMiniApp.python
+# File: ChapterMiniApp.py
 # Bu sınıf sentetik kafe verisini analiz eder.
 # İş hedefi ve veri kalitesi aynı raporda sunulur.
-# Program Python 3.12 ve pandas ile çalışır.
+# Python 3.12 veya üstü (kitaptaki kodlar Python 3.13 ile denenmiştir).
 
 import pandas as pd
 
@@ -35,8 +35,3 @@ class KafeTalepAnalizi:
 if __name__ == "__main__":
     analiz = KafeTalepAnalizi()
     analiz.raporYazdir()
-
-# Çıktı:
-# İş hedefi: Sandviç israfını azaltmak
-# Eksik değer sayısı: 0
-# Sınav haftası satış özeti ve stok tükenen gün listelenir.

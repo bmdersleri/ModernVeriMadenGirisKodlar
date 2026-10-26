@@ -21,9 +21,9 @@ ogrenci_verisi["calisma_saati"] = ogrenci_verisi[
 ].fillna(ogrenci_verisi["calisma_saati"].median())
 
 temiz_veri = ogrenci_verisi.dropna(subset=["sinav_notu"])
-print("Ortalama not:", temiz_veri["sinav_notu"].mean())
+print(f"Ortalama not: {temiz_veri['sinav_notu'].mean():.2f}")
 
 sns.scatterplot(data=temiz_veri, x="calisma_saati", y="sinav_notu")
 plt.show()
 
-# Beklenen Çıktı: Ortalama not 82.33 olur ve üç noktalı grafik çizilir.
+# Çıktı: Ortalama not: 82.33 (grafikte üç nokta çizilir)

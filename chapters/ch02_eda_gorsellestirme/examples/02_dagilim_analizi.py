@@ -30,4 +30,7 @@ plt.ylabel("Öğrenci sayısı")
 plt.legend()
 plt.show()
 
-# Çıktı: Ortalama ve medyan yaklaşık 16 saati gösterir.
+# Çıktı:
+# Ortalama çalışma saati: 16.40
+# Medyan çalışma saati: 14.50
+# Standart sapma: 6.93

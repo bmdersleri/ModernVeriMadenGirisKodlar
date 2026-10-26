@@ -1,3 +1,4 @@
+# Önceki örneğin devamı: musteriVerisi yukarıda tanımlandı
 import seaborn as sns
 import matplotlib.pyplot as plt
 

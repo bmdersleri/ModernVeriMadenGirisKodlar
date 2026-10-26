@@ -109,6 +109,16 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "ch04_boyut_indirgeme_ozellik_muhendisligi_snippet_023.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch04_boyut_indirgeme_ozellik_muhendisligi_snippet_024.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "OznitelikPipeline.py": {
     "role": "example",
     "validation_mode": "runnable",

@@ -1,17 +1,15 @@
 from pathlib import Path
 
 import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.impute import SimpleImputer
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from imblearn.over_sampling import SMOTE
-from imblearn.pipeline import Pipeline as DengesizPipeline
+from imblearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from xgboost import XGBClassifier
 
-# Veri, gercek bir kaynaktan degil datasets/generate_telco_synthetic.py ile
-# uretilen sentetik ama gercekci semali bir Telco Churn dosyasindan gelir.
+
 def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
     aday = Path.cwd()
     for _ in range(en_fazla_derinlik):
@@ -21,39 +19,48 @@ def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
         aday = aday.parent
     raise FileNotFoundError(f"'{dosya_adi}' datasets/ altında bulunamadı.")
 
-# Sayısal ve kategorik sütunlar ayrı dönüşümlere ihtiyaç duyar.
-# SMOTE yalnızca eğitim katmanında çalışacak pipeline içine konur.
-# Test verisi, sentetik örnek üretilmeden değerlendirme için saklanır.
-def pipeline_olustur(sayisal_sutunlar, kategorik_sutunlar, model):
-    sayisal_islem = Pipeline([
-        ("eksik_deger", SimpleImputer(strategy="median")),
-        ("olcekleme", StandardScaler()),
-    ])
-    kategorik_islem = Pipeline([
-        ("eksik_deger", SimpleImputer(strategy="most_frequent")),
-        ("kodlama", OneHotEncoder(handle_unknown="ignore")),
-    ])
+
+SAYISAL = ["tenure", "MonthlyCharges", "TotalCharges"]
+KATEGORIK = ["Contract", "InternetService", "TeknikDestek"]
+
+
+# Ön işleme ve model tek Pipeline içindedir; her katmanda yeniden fit edilir.
+# SMOTE istenirse yalnızca eğitim katlarında çalışan bir adım olarak eklenir.
+def pipeline_olustur(model, smote: bool = False) -> Pipeline:
     on_isleme = ColumnTransformer([
-        ("sayisal", sayisal_islem, sayisal_sutunlar),
-        ("kategorik", kategorik_islem, kategorik_sutunlar),
+        ("sayisal", StandardScaler(), SAYISAL),
+        ("kategorik", OneHotEncoder(handle_unknown="ignore"), KATEGORIK),
     ])
-    return DengesizPipeline([
-        ("on_isleme", on_isleme),
-        ("smote", SMOTE(random_state=42)),
-        ("model", model),
-    ])
+    adimlar = [("on_isleme", on_isleme)]
+    if smote:
+        adimlar.append(("smote", SMOTE(random_state=42)))
+    adimlar.append(("model", model))
+    return Pipeline(adimlar)
+
 
 veri = pd.read_csv(veri_yolunu_bul("telco_churn_synthetic.csv"))
-hedef = (veri["Churn"] == "Yes").astype(int).rename("Churn")
-ozellikler = veri[["tenure", "MonthlyCharges", "Contract"]]
-
+hedef = (veri["Churn"] == "Yes").astype(int)
 x_egitim, x_test, y_egitim, y_test = train_test_split(
-    ozellikler, hedef, test_size=0.25, stratify=hedef, random_state=42
+    veri[SAYISAL + KATEGORIK], hedef, test_size=0.25, stratify=hedef,
+    random_state=42,
 )
+# Test kümesi burada kenara ayrılır ve son değerlendirmeye kadar kullanılmaz.
+n_negatif, n_pozitif = (y_egitim == 0).sum(), (y_egitim == 1).sum()
+agirlik = n_negatif / n_pozitif
+print(f"Eğitim: {len(x_egitim)} müşteri ({n_pozitif} ayrılan), test: {len(x_test)}")
+print(f"scale_pos_weight = {n_negatif} / {n_pozitif} = {agirlik:.2f}")
 
-boru_hatti = pipeline_olustur(
-    ["tenure", "MonthlyCharges"], ["Contract"], RandomForestClassifier(random_state=42)
-)
-boru_hatti.fit(x_egitim, y_egitim)
-print(f"Eğitim örnek sayısı: {len(x_egitim)}")
-print("Pipeline, eğitim verisinde sızıntısız biçimde hazırlandı.")
+xgb_ayar = dict(n_estimators=200, max_depth=3, learning_rate=0.05,
+                eval_metric="logloss", random_state=42)
+adaylar = {
+    "Lojistik regresyon": pipeline_olustur(LogisticRegression(max_iter=1000)),
+    "XGBoost": pipeline_olustur(XGBClassifier(**xgb_ayar)),
+    "XGBoost + scale_pos_weight": pipeline_olustur(
+        XGBClassifier(scale_pos_weight=agirlik, **xgb_ayar)),
+    "XGBoost + SMOTE": pipeline_olustur(XGBClassifier(**xgb_ayar), smote=True),
+}
+katlar = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+for ad, boru_hatti in adaylar.items():
+    puanlar = cross_val_score(boru_hatti, x_egitim, y_egitim, cv=katlar,
+                              scoring="average_precision")
+    print(f"{ad:<27} PR-AUC (5 kat): {puanlar.mean():.3f} ± {puanlar.std():.3f}")

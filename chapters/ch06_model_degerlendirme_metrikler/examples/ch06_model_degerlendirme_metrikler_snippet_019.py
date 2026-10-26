@@ -1,2 +1,2 @@
-# Yanlış: dengesiz churn verisinde bazı katlarda hiç churn örneği kalmayabilir
-katlayici = KFold(n_splits=5, shuffle=True, random_state=50)
+# Doğru: çok sınıflı problemde ortalama alma stratejisi belirtilmeli
+f1Degeri = f1_score(yTest, tahmin, average="macro")

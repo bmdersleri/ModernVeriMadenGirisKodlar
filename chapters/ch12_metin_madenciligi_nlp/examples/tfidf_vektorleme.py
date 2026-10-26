@@ -29,5 +29,3 @@ print("Bag-of-Words:")
 print(sayim_tablosu)
 print("\nTF-IDF:")
 print(tfidf_tablosu)
-# Çıktı: Bag-of-Words tablosunda tekrar sayıları görünür.
-# Çıktı: TF-IDF tablosunda ayırt edici terimler daha yüksek ağırlık alır.

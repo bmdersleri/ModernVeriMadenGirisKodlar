@@ -16,20 +16,23 @@ X_egitim, X_test, y_egitim, y_test = train_test_split(
     oznitelik_matrisi, churn_etiketi, test_size=0.3, random_state=23
 )
 
-# GaussianNB, surekli oznitelikler icin her sinifta normal dagilim varsayar
+# GaussianNB, sayısal öznitelikler için her sınıfta normal dağılım varsayar
 naive_bayes_modeli = GaussianNB()
 naive_bayes_modeli.fit(X_egitim, y_egitim)
 
 tahmin_sonuclari = naive_bayes_modeli.predict(X_test)
 dogruluk_orani = accuracy_score(y_test, tahmin_sonuclari)
 
-# Ilk test ornegi icin sinif oncul ve sonsal olasiliklarini inceliyoruz
+# İlk test örneği için sınıf öncül ve sonsal olasılıklarını inceliyoruz
 ilk_ornek = X_test[0:1]
 sonsal_olasiliklar = naive_bayes_modeli.predict_proba(ilk_ornek)
 
-print(f"Test dogruluk orani: {dogruluk_orani:.3f}")
-print(f"Sinif oncul olasiliklari (kalan, ayrilan): {naive_bayes_modeli.class_prior_}")
-print(f"Ilk ornek icin sonsal olasiliklar (kalan, ayrilan): {sonsal_olasiliklar[0]}")
-# Çıktı: Test dogruluk orani: 0.909
-# Çıktı: Sinif oncul olasiliklari (kalan, ayrilan): [0.383 0.617]
-# Çıktı: Ilk ornek icin sonsal olasiliklar (kalan, ayrilan): [0.815 0.185]
+oncul = naive_bayes_modeli.class_prior_.round(3)
+print(f"Test doğruluk oranı: {dogruluk_orani:.3f}")
+print(f"Sınıf öncül olasılıkları (kalan, ayrılan): {oncul}")
+print(f"İlk örnek: {ilk_ornek[0]} (sözleşme süresi, şikâyet sayısı)")
+print(f"İlk örnek için sonsal (kalan, ayrılan): {sonsal_olasiliklar[0].round(3)}")
+# Çıktı: Test doğruluk oranı: 0.909
+# Çıktı: Sınıf öncül olasılıkları (kalan, ayrılan): [0.383 0.617]
+# Çıktı: İlk örnek: [18.  1.] (sözleşme süresi, şikâyet sayısı)
+# Çıktı: İlk örnek için sonsal (kalan, ayrılan): [0.815 0.185]

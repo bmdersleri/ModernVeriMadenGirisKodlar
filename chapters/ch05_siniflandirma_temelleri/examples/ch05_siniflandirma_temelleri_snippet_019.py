@@ -1,5 +1,10 @@
-# Yanlis yorum: bagimsizlik varsayimi ihlal edildiginde olasilik degerleri
-# "asiri" (0.99, 0.01) cikabilir
-# bu degerler dogrudan gercek olasilik gibi rapor edilirse yanlis kararlar verilebilir
-sonsal = naive_bayes_modeli.predict_proba(ilk_ornek)
-print(f"Musteri %99 kesinlikle ayrilacak")  # ASIRI GUVEN HATASI
+import numpy as np
+from sklearn.naive_bayes import GaussianNB
+
+# Yanlış: kategorik öznitelik (sozlesme_tipi: 0=aylık, 1=yıllık, 2=iki yıllık)
+# için GaussianNB kullanmak
+oznitelik_matrisi_kategorik = np.array([[0], [1], [2], [0], [1]])
+model = GaussianNB()
+model.fit(
+    oznitelik_matrisi_kategorik, [0, 1, 1, 0, 1]
+)  # Normal dağılım varsayımı kategori kodlarına uymaz

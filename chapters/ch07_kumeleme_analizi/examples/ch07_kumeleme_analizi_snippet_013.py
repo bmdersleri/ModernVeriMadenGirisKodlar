@@ -1,6 +1,7 @@
-# Dogru: standartlastirma sonrasi dirsek analizi
+# Parça: hamVeri, aylık ücret ve hizmet sayısı sütunlu bir tablodur.
+# Doğru: önce standartlaştır, sonra kümele
 from sklearn.preprocessing import StandardScaler
-olceklenmisVeri = StandardScaler().fit_transform(hamVeri)
-for kDegeri in range(1, 11):
-    model = KMeans(n_clusters=kDegeri, n_init=10, random_state=42)
-    model.fit(olceklenmisVeri)
+olcekleyici = StandardScaler()
+olceklenmisVeri = olcekleyici.fit_transform(hamVeri)
+kumeleme = KMeans(n_clusters=3, n_init=10, random_state=42)
+kumeleme.fit(olceklenmisVeri)

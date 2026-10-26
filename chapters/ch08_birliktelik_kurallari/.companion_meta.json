@@ -9,7 +9,7 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "destek_guven_kaldirac.py": {
+  "destek_guven_lift.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

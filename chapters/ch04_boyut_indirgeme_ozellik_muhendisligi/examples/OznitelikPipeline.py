@@ -1,4 +1,4 @@
-# File: OznitelikPipeline.python
+# File: OznitelikPipeline.py
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
@@ -32,5 +32,5 @@ def ozellik_pipeline_calistir(egitimVerisi, testVerisi, egitimHedef):
 
     return egitimPca, testPca, oran
 
-# Beklenen Çıktı: egitimPca ve testPca aynı bileşen sayısına sahip iki dizi
+# Sonuç: egitimPca ve testPca aynı bileşen sayısına sahip iki dizi
 # (örn. (n_egitim, 5) ve (n_test, 5)); oran dizisinde inf/NaN bulunmaz.

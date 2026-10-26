@@ -1,4 +1,4 @@
-# Dosya: Chapter11MiniApp.python
+# Dosya: 05_musteri_kaybi_analizi.py
 # Amaç: Veri doğrulama, sızıntısız Pipeline ve metrik raporunu birleştirmek.
 # Strateji, azınlık gözlem sayısına göre seçilir.
 # Çıktı: Model yaklaşımı ve PR-AUC raporlanır.
@@ -70,7 +70,6 @@ class MusteriKaybiAnalizi:
         print(f"Eğitim azınlık sayısı: {azinlik_sayisi}")
         print(f"Test PR-AUC: {pr_auc:.3f}")
         print(classification_report(test_y, tahminler, digits=3))
-        # Çıktı: Yaklaşım, PR-AUC ve sınıf bazlı rapor gösterilir.
 
 if __name__ == "__main__":
     MusteriKaybiAnalizi().calistir()

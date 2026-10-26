@@ -1,2 +1,2 @@
-# Yanlış: antecedents sütunu frozenset olduğu halde string eşitliği deneniyor
+# Parça — Yanlış: antecedents sütunu frozenset olduğu hâlde string eşitliği deneniyor
 hedefKural = kurallar[kurallar["antecedents"] == "ekmek"]

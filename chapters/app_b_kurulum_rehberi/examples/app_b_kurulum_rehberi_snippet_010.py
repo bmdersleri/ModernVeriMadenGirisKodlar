@@ -1,6 +1,5 @@
-# Doğru: Sayısal sürüm parçaları kullanılır.
-import sys
-python_surumu = sys.version_info
-print(python_surumu >= (3, 12))
+# Yanlış: Metin karşılaştırması sürüm mantığını güvenilir yansıtmaz.
+python_surumu = "3.9"
+print(python_surumu >= "3.12")
 
-# Çıktı: True veya False
+# Çıktı: True

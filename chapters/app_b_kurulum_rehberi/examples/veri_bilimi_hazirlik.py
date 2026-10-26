@@ -27,6 +27,3 @@ if ".venv" in yorumlayici_yolu.lower():
     print("Sanal ortam işareti bulundu.")
 else:
     print("Yorumlayıcı yolunu proje ayarlarından kontrol edin.")
-
-# Çıktı: Ortalama aylık ücret: 79.23
-# Çıktı: Hedef değişken kontrolü başarılı.

@@ -1,5 +1,5 @@
 # CODE_META: id=ch02-mini-uygulama, validation_mode=runnable
-# File: ChapterMiniApp.python
+# File: ChapterMiniApp.py
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -24,19 +24,22 @@ class OgrenciEDA:
         if eksik_sutunlar:
             raise ValueError(f"Eksik sütunlar: {eksik_sutunlar}")
 
+        # Eksikler doldurulmadan önce raporlanır; sonra sayım 0 olurdu.
+        print("Eksik değerler (doldurmadan önce):")
+        print(self.ogrenci_verisi.isnull().sum())
+
+        medyan = self.ogrenci_verisi["calisma_saati"].median()
         self.ogrenci_verisi["calisma_saati"] = self.ogrenci_verisi[
             "calisma_saati"
-        ].fillna(self.ogrenci_verisi["calisma_saati"].median())
+        ].fillna(medyan)
+        print(f"calisma_saati eksikleri medyan ({medyan:.1f}) ile dolduruldu.")
 
     def ozet_yazdir(self):
         # Betimsel istatistikler yazdırılır.
         # Çarpıklık dağılım biçimini özetler.
         # Korelasyon matrisi sonraki grafik için hazırlanır.
-        print("Eksik değerler:")
-        print(self.ogrenci_verisi.isnull().sum())
-
         print("\nBetimsel istatistikler:")
-        print(self.ogrenci_verisi.describe(numeric_only=True))
+        print(self.ogrenci_verisi.describe())
 
         carpiklik = self.ogrenci_verisi["sinav_notu"].skew()
         print(f"\nNot çarpıklığı: {carpiklik:.2f}")

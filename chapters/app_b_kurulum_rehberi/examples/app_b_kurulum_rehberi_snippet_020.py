@@ -1,4 +1,3 @@
-# Doğru: VS Code'da .venv yorumlayıcısı seçilir.
-import sys
-print(sys.executable)
-# Çıktı: Proje .venv yolunu gösterir.
+# Yanlış: Editör sistem Python'unu kullanıyor, shap orada kurulu değil.
+import shap
+# Çıktı: ModuleNotFoundError: No module named 'shap'

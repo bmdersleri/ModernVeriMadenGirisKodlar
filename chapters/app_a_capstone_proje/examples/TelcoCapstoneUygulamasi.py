@@ -1,8 +1,18 @@
 from pathlib import Path
+
+import numpy as np
 import pandas as pd
-from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
-from xgboost import XGBClassifier
+from sklearn.model_selection import (StratifiedKFold, cross_val_predict,
+                                     train_test_split)
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+SAYISAL = ["tenure", "MonthlyCharges", "TotalCharges"]
+KATEGORIK = ["Contract", "InternetService", "TeknikDestek"]
+KAMPANYA_MALIYETI, KURTARMA_DEGERI = 35.0, 180.0
 
 
 def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
@@ -15,57 +25,67 @@ def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
     raise FileNotFoundError(f"'{dosya_adi}' datasets/ altında bulunamadı.")
 
 
-# Bu dosya bütünleşik mini uygulamadır.
-# Gerçek projede ön işleme pipeline içine taşınmalıdır.
 # Veri, datasets/generate_telco_synthetic.py ile üretilen sentetik Telco
 # Churn dosyasından okunur (bkz. datasets/registry.yaml).
 def veriyi_hazirla() -> tuple[pd.DataFrame, pd.Series]:
     veri = pd.read_csv(veri_yolunu_bul("telco_churn_synthetic.csv"))
     hedef = (veri["Churn"] == "Yes").astype(int).rename("Churn")
-    sayisal = veri[["tenure", "MonthlyCharges", "TotalCharges"]]
-    kategorik = pd.get_dummies(
-        veri[["Contract", "InternetService", "TeknikDestek"]], drop_first=True
-    )
-    ozellikler = pd.concat([sayisal, kategorik], axis=1)
-    return ozellikler, hedef
+    return veri[SAYISAL + KATEGORIK], hedef
 
-def modeli_egit(ozellikler: pd.DataFrame, hedef: pd.Series):
-    x_egitim, x_test, y_egitim, y_test = train_test_split(
-        ozellikler, hedef, test_size=0.25, stratify=hedef, random_state=42
-    )
-    sinif_orani = (y_egitim == 0).sum() / (y_egitim == 1).sum()
-    model = XGBClassifier(
-        n_estimators=250,
-        max_depth=4,
-        learning_rate=0.05,
-        scale_pos_weight=sinif_orani,
-        eval_metric="logloss",
-        random_state=42,
-    )
-    model.fit(x_egitim, y_egitim)
-    olasiliklar = model.predict_proba(x_test)[:, 1]
-    return model, x_test, y_test, olasiliklar
 
-def yonetici_ozeti_olustur(y_test, olasiliklar) -> str:
-    pr_auc = average_precision_score(y_test, olasiliklar)
-    riskli_sayi = int((olasiliklar >= 0.55).sum())
+def model_olustur() -> Pipeline:
+    on_isleme = ColumnTransformer([
+        ("sayisal", StandardScaler(), SAYISAL),
+        ("kategorik", OneHotEncoder(handle_unknown="ignore"), KATEGORIK),
+    ])
+    return Pipeline([("on_isleme", on_isleme),
+                     ("model", LogisticRegression(max_iter=1000))])
+
+
+def net_deger(y, olasiliklar, esik: float) -> float:
+    secilen = olasiliklar >= esik
+    dogru = (secilen & (y.to_numpy() == 1)).sum()
+    return dogru * KURTARMA_DEGERI - secilen.sum() * KAMPANYA_MALIYETI
+
+
+# Eşik, eğitim kümesinin kat dışı (OOF) olasılıklarında seçilir.
+def esik_sec(model, x_egitim, y_egitim) -> float:
+    katlar = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    oof = cross_val_predict(model, x_egitim, y_egitim, cv=katlar,
+                            method="predict_proba")[:, 1]
+    adaylar = np.round(np.arange(0.10, 0.71, 0.05), 2)
+    degerler = [net_deger(y_egitim, oof, e) for e in adaylar]
+    return float(adaylar[int(np.argmax(degerler))])
+
+
+def yonetici_ozeti_olustur(y_test, olasiliklar, esik: float) -> str:
+    secilen = olasiliklar >= esik
     return (
         "# Yönetici Özeti\n\n"
-        f"- PR-AUC: {pr_auc:.3f}\n"
-        f"- Öncelikli müşteri sayısı: {riskli_sayi}\n"
-        "- Öneri: Riskli müşteriler için insan onaylı teklif süreci başlatılmalıdır.\n"
+        f"- Test PR-AUC: {average_precision_score(y_test, olasiliklar):.3f}\n"
+        f"- Karar eşiği (eğitim OOF ile seçildi): {esik:.2f}\n"
+        f"- Öncelikli müşteri: {secilen.sum()} / {len(y_test)}, "
+        f"gerçek ayrılan: {(secilen & (y_test.to_numpy() == 1)).sum()}\n"
+        f"- Tahmini net değer: {net_deger(y_test, olasiliklar, esik):.0f} TL\n"
+        "- Öneri: Riskli müşteriler için insan onaylı teklif süreci "
+        "başlatılmalıdır.\n"
     )
+
 
 def main() -> None:
     ozellikler, hedef = veriyi_hazirla()
-    _, x_test, y_test, olasiliklar = modeli_egit(ozellikler, hedef)
-    rapor = yonetici_ozeti_olustur(y_test, olasiliklar)
-
-    rapor_yolu = Path("yonetici_ozeti.md")
-    rapor_yolu.write_text(rapor, encoding="utf-8")
-
-    print(f"Test müşteri sayısı: {len(x_test)}")
+    x_egitim, x_test, y_egitim, y_test = train_test_split(
+        ozellikler, hedef, test_size=0.25, stratify=hedef, random_state=42
+    )
+    model = model_olustur()
+    esik = esik_sec(model, x_egitim, y_egitim)
+    model.fit(x_egitim, y_egitim)
+    olasiliklar = model.predict_proba(x_test)[:, 1]  # Test yalnızca burada.
+    rapor = yonetici_ozeti_olustur(y_test, olasiliklar, esik)
+    Path("yonetici_ozeti.md").write_text(rapor, encoding="utf-8")
+    print(f"Eğitim: {len(x_egitim)}, test: {len(x_test)} müşteri")
     print(rapor)
+
 
 if __name__ == "__main__":
     main()

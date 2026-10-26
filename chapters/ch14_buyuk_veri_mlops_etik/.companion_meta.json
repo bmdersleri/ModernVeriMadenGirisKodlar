@@ -9,7 +9,12 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "kavram_kaymasi_izleme.py": {
+  "veri_kaymasi_izleme.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "psi_izleme.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

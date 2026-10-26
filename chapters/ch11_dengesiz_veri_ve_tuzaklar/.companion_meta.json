@@ -9,6 +9,11 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "07_smotenc_kategorik.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "03_imblearn_pipeline_prauc.py": {
     "role": "example",
     "validation_mode": "runnable",
@@ -19,17 +24,27 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "06_esik_ayari.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "05_musteri_kaybi_analizi.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ch11_dengesiz_veri_ve_tuzaklar_snippet_006.py": {
+  "ch11_dengesiz_veri_ve_tuzaklar_snippet_008.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ChurnDebug.py": {
+  "ch11_dengesiz_veri_ve_tuzaklar_snippet_009.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch11_dengesiz_veri_ve_tuzaklar_snippet_010.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

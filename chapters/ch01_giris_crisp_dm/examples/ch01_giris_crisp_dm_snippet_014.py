@@ -19,7 +19,3 @@ kafeVerisi = pd.DataFrame({
 print(kafeVerisi.head())
 print("Eksik değerler:")
 print(kafeVerisi.isna().sum())
-
-# Çıktı:
-# Dört satırlı kafe satış tablosu görüntülenir.
-# Tüm sütunlarda eksik değer sayısı 0'dır.

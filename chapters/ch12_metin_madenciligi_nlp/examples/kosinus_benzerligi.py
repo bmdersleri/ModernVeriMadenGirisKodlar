@@ -22,6 +22,3 @@ sirali_sonuclar = sorted(
 
 for yorum_indeksi, benzerlik_skoru in sirali_sonuclar:
     print(f"{benzerlik_skoru:.2f} -> {yorumlar[yorum_indeksi]}")
-# Çıktı: 1.00 -> internet bağlantısı sürekli kopuyor
-# Çıktı: Yaklaşık 0.14 -> bağlantı kesiliyor internet çok yavaş
-# Çıktı: 0.00 -> fatura tutarım beklediğimden yüksek

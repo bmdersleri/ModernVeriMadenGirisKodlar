@@ -3,8 +3,10 @@
 # Modelleme en erken uygun hazırlık sonrası yapılır.
 
 print("Öncelik: israf oranını azaltmak")
-print("Kabul ölçütü: aylık israfta yüzde 15 düşüş")
+print("Kabul ölçütü: aylık israf oranında yüzde 15 göreli düşüş")
+print("Hizmet koşulu: kaçan talep en çok yüzde 3")
 
 # Çıktı:
 # Öncelik: israf oranını azaltmak
-# Kabul ölçütü: aylık israfta yüzde 15 düşüş
+# Kabul ölçütü: aylık israf oranında yüzde 15 göreli düşüş
+# Hizmet koşulu: kaçan talep en çok yüzde 3

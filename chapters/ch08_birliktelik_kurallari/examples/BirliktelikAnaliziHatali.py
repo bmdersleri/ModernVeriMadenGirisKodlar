@@ -1,4 +1,4 @@
-# File: BirliktelikAnaliziHatali.python
+# File: BirliktelikAnaliziHatali.py
 from mlxtend.preprocessing import TransactionEncoder
 from mlxtend.frequent_patterns import apriori, association_rules
 

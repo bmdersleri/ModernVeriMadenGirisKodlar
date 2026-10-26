@@ -1,3 +1,4 @@
+# Parça: 01_veri_kumesini_tanima.py içindeki ogrenci_verisi ile çalışır.
 # Hatalı: Boş sonuç olasılığı denetlenmez.
 basarili_ogrenciler = ogrenci_verisi[ogrenci_verisi["sinav_notu"] > 100]
 

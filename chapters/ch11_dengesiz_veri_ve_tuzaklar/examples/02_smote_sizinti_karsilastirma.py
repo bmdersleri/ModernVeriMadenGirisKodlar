@@ -1,7 +1,7 @@
-# Dosya: ch11_smote_sizinti_karsilastirma.py
+# Dosya: 02_smote_sizinti_karsilastirma.py
 # Amaç: Hatalı ve doğru SMOTE sıralamasını karşılaştırmak.
 # SMOTE yalnızca eğitim kümesinin içinde çalışmalıdır.
-# Çıktı: Sızıntılı sonuç yapay biçimde daha iyimser olabilir.
+# Sızıntılı yolun test kümesi sentetik satırlarla doludur; pozitif oranı da yazılır.
 
 from pathlib import Path
 
@@ -30,15 +30,18 @@ kategorik = pd.get_dummies(
 )
 ozellikler = pd.concat([sayisal, kategorik], axis=1)
 
+# Hatalı sıra: önce bütün veriye SMOTE, sonra bölme.
 smote = SMOTE(random_state=42)
-hatalı_ozellikler, hatalı_hedef = smote.fit_resample(ozellikler, hedef)
-
-egitim_x, test_x, egitim_y, test_y = train_test_split(
-    hatalı_ozellikler, hatalı_hedef, test_size=0.30, random_state=42
+hatali_ozellikler, hatali_hedef = smote.fit_resample(ozellikler, hedef)
+h_egitim_x, h_test_x, h_egitim_y, h_test_y = train_test_split(
+    hatali_ozellikler, hatali_hedef, test_size=0.30, random_state=42
 )
-hatalı_model = LogisticRegression(max_iter=1000).fit(egitim_x, egitim_y)
-hatalı_skor = average_precision_score(test_y, hatalı_model.predict_proba(test_x)[:, 1])
+hatali_model = LogisticRegression(max_iter=1000).fit(h_egitim_x, h_egitim_y)
+hatali_skor = average_precision_score(
+    h_test_y, hatali_model.predict_proba(h_test_x)[:, 1]
+)
 
+# Doğru sıra: önce katmanlı bölme, SMOTE yalnızca eğitim kümesinde.
 egitim_x, test_x, egitim_y, test_y = train_test_split(
     ozellikler, hedef, test_size=0.30, stratify=hedef, random_state=42
 )
@@ -46,6 +49,13 @@ dogru_egitim_x, dogru_egitim_y = smote.fit_resample(egitim_x, egitim_y)
 dogru_model = LogisticRegression(max_iter=1000).fit(dogru_egitim_x, dogru_egitim_y)
 dogru_skor = average_precision_score(test_y, dogru_model.predict_proba(test_x)[:, 1])
 
-print(f"Sızıntılı PR-AUC: {hatalı_skor:.3f}")
+# Aynı, dokunulmamış 600 müşteride sızıntılı modelin skoru.
+ayni_test_skor = average_precision_score(
+    test_y, hatali_model.predict_proba(test_x)[:, 1]
+)
+
+print(f"Sızıntılı test: {len(h_test_y)} satır, pozitif oranı {h_test_y.mean():.3f}")
+print(f"Sızıntısız test: {len(test_y)} satır, pozitif oranı {test_y.mean():.3f}")
+print(f"Sızıntılı PR-AUC (kendi testinde): {hatali_skor:.3f}")
 print(f"Sızıntısız PR-AUC: {dogru_skor:.3f}")
-# Çıktı: Sızıntılı skor, genellikle gerçekçi skordan daha iyimserdir.
+print(f"Sızıntılı model, sızıntısız testte: {ayni_test_skor:.3f}")

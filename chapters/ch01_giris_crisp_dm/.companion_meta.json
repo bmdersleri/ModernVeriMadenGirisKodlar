@@ -84,7 +84,7 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ch01_giris_crisp_dm_snippet_018.py": {
+  "KafeAnalizi.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

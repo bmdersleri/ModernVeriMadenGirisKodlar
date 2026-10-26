@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 # Projenin iş hedefini tek yerde tutar.
 # Tip ipuçları yanlış kullanımın erken fark edilmesini sağlar.
-# Python 3.8+ ile veri sınıfları daha düzenli proje yapısı sunar.
+# Değerler: kampanya maliyeti 35 TL, kurtarılan müşterinin değeri 180 TL.
 @dataclass
 class ProjeHedefi:
     hedef_metrik: str

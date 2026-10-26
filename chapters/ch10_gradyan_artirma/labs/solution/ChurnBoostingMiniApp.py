@@ -1,4 +1,4 @@
-# File: ChurnBoostingMiniApp.python
+# Dosya: ChurnBoostingMiniApp.py
 import time
 import optuna
 from sklearn.datasets import make_classification
@@ -11,7 +11,7 @@ optuna.logging.set_verbosity(optuna.logging.WARNING)
 
 
 class ChurnBoostingPipeline:
-    """Elif'in churn projesi icin uctan uca boosting karsilastirma hatti."""
+    """Elif'in churn projesi için uçtan uca boosting karşılaştırma hattı."""
 
     def __init__(self, ozellikMatrisi, hedefEtiket, random_state=42):
         self.egitimX, self.testX, self.egitimY, self.testY = train_test_split(
@@ -23,7 +23,7 @@ class ChurnBoostingPipeline:
         self.enIyiModel = None
 
     def temelModelleriKarsilastir(self):
-        # XGBoost ve LightGBM'i varsayilan-yakini parametrelerle karsilastirir
+        # XGBoost ve LightGBM'i varsayılana yakın parametrelerle karşılaştırır
         modelSozlugu = {
             "XGBoost": XGBClassifier(
                 n_estimators=200, max_depth=4, learning_rate=0.1,
@@ -48,7 +48,7 @@ class ChurnBoostingPipeline:
         return sonuclar
 
     def _hedefFonksiyon(self, trial):
-        # Optuna deneme fonksiyonu: XGBoost hiperparametre uzayini tarar
+        # Optuna deneme fonksiyonu: XGBoost hiperparametre uzayını tarar
         parametreler = {
             "max_depth": trial.suggest_int("max_depth", 3, 7),
             "learning_rate": trial.suggest_float("learning_rate", 0.01, 0.3, log=True),
@@ -63,14 +63,16 @@ class ChurnBoostingPipeline:
         ).mean()
 
     def optunaIleOptimizeEt(self, n_trials=20):
-        calisma = optuna.create_study(direction="maximize")
+        # Tohumlu örnekleyici: aynı veriyle her çalıştırmada aynı denemeler
+        ornekleyici = optuna.samplers.TPESampler(seed=self.random_state)
+        calisma = optuna.create_study(direction="maximize", sampler=ornekleyici)
         calisma.optimize(self._hedefFonksiyon, n_trials=n_trials)
         self.enIyiParametreler = calisma.best_params
         return calisma.best_params, calisma.best_value
 
     def enIyiModeliEgit(self):
         if self.enIyiParametreler is None:
-            raise RuntimeError("Once optunaIleOptimizeEt() cagrilmali")
+            raise RuntimeError("Önce optunaIleOptimizeEt() çağrılmalı")
         self.enIyiModel = XGBClassifier(
             eval_metric="logloss", random_state=self.random_state,
             **self.enIyiParametreler,
@@ -81,7 +83,7 @@ class ChurnBoostingPipeline:
 
 
 def ana():
-    # Elif'in churn senaryosuna benzer, dengesizlige yakin sentetik veri
+    # Elif'in churn senaryosuna benzer, dengesizliğe yakın sentetik veri
     ozellikMatrisi, hedefEtiket = make_classification(
         n_samples=3000, n_features=15, n_informative=8,
         weights=[0.75, 0.25], random_state=42,
@@ -89,32 +91,24 @@ def ana():
 
     hat = ChurnBoostingPipeline(ozellikMatrisi, hedefEtiket)
 
-    print("--- Temel model karsilastirmasi ---")
+    print("--- Temel model karşılaştırması ---")
     temelSonuclar = hat.temelModelleriKarsilastir()
     for ad, metrikler in temelSonuclar.items():
         print(f"{ad}: AUC={metrikler['auc']:.4f}, F1={metrikler['f1']:.4f}, "
-              f"sure={metrikler['sure']}s")
+              f"süre={metrikler['sure']} s")
 
     print("\n--- Optuna optimizasyonu ---")
     enIyiParametreler, enIyiCvSkoru = hat.optunaIleOptimizeEt(n_trials=20)
     print(f"En iyi CV AUC: {enIyiCvSkoru:.4f}")
-    print(f"En iyi parametreler: {enIyiParametreler}")
+    yuvarlanmis = {
+        ad: round(deger, 4) for ad, deger in enIyiParametreler.items()
+    }
+    print("En iyi parametreler:")
+    print(f"  {yuvarlanmis}")
 
     testAuc = hat.enIyiModeliEgit()
-    print(f"\nOptimize edilmis modelin test AUC'si: {testAuc:.4f}")
+    print(f"\nOptimize edilmiş modelin test AUC'si: {testAuc:.4f}")
 
 
 if __name__ == "__main__":
     ana()
-
-# Cikti:
-# --- Temel model karsilastirmasi ---
-# XGBoost: AUC=0.9749, F1=0.8662, sure=0.167s
-# LightGBM: AUC=0.9705, F1=0.8531, sure=0.041s
-#
-# --- Optuna optimizasyonu ---
-# En iyi CV AUC: 0.9551
-# En iyi parametreler: {'max_depth': 7, 'learning_rate': 0.05294114400985171,
-# 'n_estimators': 208, 'subsample': 0.842256023543204}
-#
-# Optimize edilmis modelin test AUC'si: 0.9760

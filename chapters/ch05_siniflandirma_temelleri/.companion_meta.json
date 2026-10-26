@@ -14,6 +14,11 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "maliyet_karmasiklik_budamasi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "knn_mesafe_ve_k_secimi.py": {
     "role": "example",
     "validation_mode": "runnable",
@@ -24,18 +29,13 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "lojistik_regresyon.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "ChapterMiniApp.py": {
     "role": "solution",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch05_siniflandirma_temelleri_snippet_007.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch05_siniflandirma_temelleri_snippet_008.py": {
-    "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
@@ -109,7 +109,17 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ChurnSiniflandirici.py": {
+  "ch05_siniflandirma_temelleri_snippet_023.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch05_siniflandirma_temelleri_snippet_024.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch05_siniflandirma_temelleri_snippet_025.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

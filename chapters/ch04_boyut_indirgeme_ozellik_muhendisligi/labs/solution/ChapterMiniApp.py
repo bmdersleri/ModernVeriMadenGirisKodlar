@@ -1,4 +1,4 @@
-# ChapterMiniApp.python
+# ChapterMiniApp.py
 # Özellik mühendisliği, PCA, özellik seçimi ve t-SNE'yi tek pipeline'da birleştirir
 import numpy as np
 import pandas as pd

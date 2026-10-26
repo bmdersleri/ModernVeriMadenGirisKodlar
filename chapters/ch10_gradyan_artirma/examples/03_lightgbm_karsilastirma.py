@@ -5,7 +5,7 @@ from sklearn.metrics import accuracy_score
 from xgboost import XGBClassifier
 from lightgbm import LGBMClassifier
 
-# Daha buyuk bir veri seti: LightGBM'in hiz avantaji boylece belirginlesir
+# Daha büyük bir veri seti: süre farkı böylece ölçülebilir hâle gelir
 ozellikMatrisi, hedefEtiket = make_classification(
     n_samples=20000, n_features=20, n_informative=10, random_state=42
 )
@@ -24,15 +24,11 @@ modelSozlugu = {
     ),
 }
 
-# Her modeli egitip sure ve dogrulugu kaydediyoruz
+# Her modeli eğitip süre ve doğruluğu kaydediyoruz
 for modelAdi, model in modelSozlugu.items():
     baslangicZamani = time.time()
     model.fit(egitimX, egitimY)
     egitimSuresi = time.time() - baslangicZamani
 
     dogruluk = accuracy_score(testY, model.predict(testX))
-    print(f"{modelAdi}: dogruluk={dogruluk:.4f}, egitim_suresi={egitimSuresi:.2f}s")
-
-# Cikti:
-# XGBoost: dogruluk=0.9673, egitim_suresi=0.33s
-# LightGBM: dogruluk=0.9673, egitim_suresi=0.17s
+    print(f"{modelAdi}: doğruluk={dogruluk:.4f}, eğitim süresi={egitimSuresi:.2f} s")

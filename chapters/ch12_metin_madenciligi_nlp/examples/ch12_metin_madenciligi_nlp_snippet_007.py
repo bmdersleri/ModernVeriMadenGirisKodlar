@@ -1,5 +1,6 @@
-# Doğru: Türkçe karakterler korunur.
-# Böylece kelime anlamı zarar görmez.
-# Desen Unicode gereksinimine göre genişletilmiştir.
-temiz_metin = re.sub(r"[^a-zçğıöşü\s]", " ", "bağlantı kötü")
-# Çıktı: 'bağlantı kötü'
+import re
+
+# Hatalı: [a-z] aralığı Türkçe harfleri (ğ, ı, ö ...) kapsamaz.
+temiz_metin = re.sub(r"[^a-z\s]", " ", "bağlantı kötü")
+print(repr(temiz_metin))
+# Çıktı: 'ba lant  k t '

@@ -1,4 +1,4 @@
-# Dogru: scaler sadece egitim verisiyle ogrenir
+# Doğru: scaler yalnızca eğitim verisiyle öğrenir
 scaler.fit(egitimVerisi)
 egitimOlcekli = scaler.transform(egitimVerisi)
-testOlcekli = scaler.transform(testVerisi)  # ayni scaler, sadece transform
+testOlcekli = scaler.transform(testVerisi)  # aynı scaler, yalnızca transform

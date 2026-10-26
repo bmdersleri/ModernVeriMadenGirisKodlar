@@ -5,6 +5,7 @@
 isHedefi = {
     "amac": "Sandviç israfını azaltmak",
     "basari_olcutu": "Aylık israf oranını yüzde 15 azaltmak",
+    "hizmet_kosulu": "Kaçan talep, toplam talebin en çok yüzde 3'ü",
     "veri_sorusu": "Hangi günlerde talep daha yüksektir?"
 }
 
@@ -14,4 +15,5 @@ for anahtar, deger in isHedefi.items():
 # Çıktı:
 # amac: Sandviç israfını azaltmak
 # basari_olcutu: Aylık israf oranını yüzde 15 azaltmak
+# hizmet_kosulu: Kaçan talep, toplam talebin en çok yüzde 3'ü
 # veri_sorusu: Hangi günlerde talep daha yüksektir?

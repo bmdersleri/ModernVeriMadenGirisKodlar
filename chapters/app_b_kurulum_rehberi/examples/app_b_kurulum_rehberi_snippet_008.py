@@ -1,6 +1,5 @@
-# Doğru: Sürüm ve yorumlayıcı yolu birlikte raporlanır.
+# Yanlış: Yorumlayıcının nereden geldiği bilinmez.
 import sys
 print(sys.version)
-print(sys.executable)
 
-# Çıktı: Sürüm ve aktif yorumlayıcı yolu görünür.
+# Çıktı: 3.13.15 (main, Aug 14 2026, 15:36:10) [MSC v.1944 64 bit (AMD64)]

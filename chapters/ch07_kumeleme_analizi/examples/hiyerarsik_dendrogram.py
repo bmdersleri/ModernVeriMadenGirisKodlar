@@ -1,5 +1,5 @@
 # Dosya: 07_04_hiyerarsik_dendrogram.py
-# Amac: hiyerarsik kumeleme sonucunu dendrogram olarak cizmek ve kesim esigi belirlemek
+# Amaç: hiyerarşik kümeleme sonucunu dendrogram olarak çizmek ve kesim eşiği belirlemek
 from scipy.cluster.hierarchy import linkage, dendrogram, fcluster
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.datasets import load_iris
@@ -11,31 +11,35 @@ import matplotlib.pyplot as plt
 irisVerisi = load_iris()
 olceklenmisVeri = StandardScaler().fit_transform(irisVerisi.data)
 
-# Ward baglanti yontemiyle hiyerarsik birlesme matrisini hesapla
+# Ward bağlantı yöntemiyle hiyerarşik birleşme matrisini hesapla
 birlesmeMatrisi = linkage(olceklenmisVeri, method="ward")
 
-# Dendrogrami ciz
+# Son beş birleşmenin uzaklıkları: aralarındaki en geniş boşluk kesim yeridir
+print("Son beş birleşme uzaklığı:", birlesmeMatrisi[-5:, 2].round(2).tolist())
+
+# Dendrogramı çiz
 plt.figure(figsize=(10, 5))
 dendrogram(birlesmeMatrisi, truncate_mode="lastp", p=15)
-plt.axhline(y=9, color="red", linestyle="--", label="Kesim esigi")
-plt.xlabel("Ornek Kumeleri")
-plt.ylabel("Birlesme Uzakligi")
-plt.title("Hiyerarsik Kumeleme Dendrogrami")
+plt.axhline(y=9, color="red", linestyle="--", label="Kesim eşiği")
+plt.xlabel("Örnek kümeleri")
+plt.ylabel("Birleşme uzaklığı")
+plt.title("Hiyerarşik kümeleme dendrogramı")
 plt.legend()
-plt.savefig("dendrogram.png")
+plt.savefig("dendrogram.png", dpi=200, bbox_inches="tight")
 
-# Belirlenen esikten kesip kume etiketlerini al
-# Not: son birlesme uzakliklari yaklasik ...4.24, 6.61, 8.00, 12.64, 27.25...
-# seklindedir; 8.00 ile 12.64 arasindaki genis bosluk dogal 3-kumeli kesim
-# noktasina karsilik gelir, bu yuzden esik t=9 olarak secildi
+# 8.00 ile 12.64 arasındaki boşluğa düşen t=9 eşiğinden kes
 kumeEtiketleriHiyerarsik = fcluster(birlesmeMatrisi, t=9, criterion="distance")
-print("Kesim sonrasi olusan kume sayisi:", len(set(kumeEtiketleriHiyerarsik)))
-# Cikti: Kesim sonrasi olusan kume sayisi: 3
+print("Kesim sonrası oluşan küme sayısı:", len(set(kumeEtiketleriHiyerarsik)))
+print("fcluster küme boyları:",
+      sorted(int((kumeEtiketleriHiyerarsik == k).sum())
+             for k in set(kumeEtiketleriHiyerarsik)))
 
-# Alternatif olarak dogrudan AgglomerativeClustering ile ayni sonucu elde et
+# Alternatif olarak doğrudan AgglomerativeClustering ile aynı sonucu elde et
 aggModel = AgglomerativeClustering(n_clusters=3, linkage="ward")
 aggEtiketler = aggModel.fit_predict(olceklenmisVeri)
-print("AgglomerativeClustering ile kume dagilimi:",
-      {k: list(aggEtiketler).count(k) for k in set(aggEtiketler)})
-# Cikti: AgglomerativeClustering ile kume dagilimi: {np.int64(0): 71,
-# np.int64(1): 49, np.int64(2): 30}
+print("AgglomerativeClustering ile küme dağılımı:",
+      {int(k): int((aggEtiketler == k).sum()) for k in sorted(set(aggEtiketler))})
+# Çıktı: Son beş birleşme uzaklığı: [4.24, 6.61, 8.0, 12.64, 27.25]
+# Çıktı: Kesim sonrası oluşan küme sayısı: 3
+# Çıktı: fcluster küme boyları: [30, 49, 71]
+# Çıktı: AgglomerativeClustering ile küme dağılımı: {0: 71, 1: 49, 2: 30}

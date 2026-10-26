@@ -24,22 +24,27 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "permutasyon_onemi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "EnsembleMiniApp.py": {
+    "role": "solution",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "EnsembleDebugFixed.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ch09_topluluk_ogrenmesi_snippet_007.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
-  "ch09_topluluk_ogrenmesi_snippet_008.py": {
-    "role": "example",
-    "validation_mode": "runnable",
-    "expected_error": false
-  },
   "ch09_topluluk_ogrenmesi_snippet_009.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "ch09_topluluk_ogrenmesi_snippet_010.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

@@ -1,7 +1,7 @@
-# Dosya: ch11_imblearn_pipeline_prauc.py
+# Dosya: 03_imblearn_pipeline_prauc.py
 # Amaç: Ölçekleme, SMOTE ve modeli sızıntısız Pipeline içinde çalıştırmak.
-# Çapraz doğrulama her katmanda SMOTE'u yalnız eğitim parçasına uygular.
-# Çıktı: PR-AUC ortalaması güvenilir karşılaştırma sağlar.
+# Çapraz doğrulama her katta SMOTE'u yalnız eğitim parçasına uygular.
+# Kat skorları, tek bölmenin ne kadar oynak olabileceğini gösterir.
 
 from pathlib import Path
 
@@ -43,5 +43,6 @@ prauc_skorlari = cross_val_score(
     scoring="average_precision", cv=katlama
 )
 
+print("Kat PR-AUC:", prauc_skorlari.round(3))
 print(f"Ortalama PR-AUC: {prauc_skorlari.mean():.3f}")
-# Çıktı: Ortalama PR-AUC: 0.xxx
+print(f"Standart sapma: {prauc_skorlari.std():.3f}")

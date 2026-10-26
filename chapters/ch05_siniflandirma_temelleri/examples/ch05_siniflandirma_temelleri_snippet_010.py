@@ -1,3 +1,4 @@
-# Dogru: en azindan bir pre-pruning parametresi belirlenmeli
-model = DecisionTreeClassifier(max_depth=6, min_samples_leaf=5, random_state=42)
-model.fit(X_egitim, y_egitim)
+# Parça: Karar Ağacı Kurulumu kodunun değişkenlerini kullanır.
+# Doğru: karar ağacı eşik tabanlı bölündüğü için ölçek önemsizdir, doğrudan
+# ham veriyle eğitilir
+karar_agaci.fit(oznitelik_matrisi, churn_etiketi)

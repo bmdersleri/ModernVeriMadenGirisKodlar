@@ -1,3 +1,2 @@
-# Doğru: dengesiz veride recall/F1 gibi ek metrikler de kontrol edilmeli
-if accuracy_score(yTest, tahmin) > 0.90 and recall_score(yTest, tahmin) > 0.60:
-    print("Model üretime hazır")
+# Yanlış: gerçek ve tahmin sırası ters verilmiş
+karmasiklikMatrisi = confusion_matrix(tahminEtiketleri, yTest)

@@ -42,7 +42,7 @@ for modelAdi, model in modelSozlugu.items():
 sonucTablosu = pd.DataFrame(sonucSatirlari).sort_values("f1_skor", ascending=False)
 print(sonucTablosu.to_string(index=False))
 # Çıktı:
-# model  kesinlik  duyarlilik  f1_skor
+#             model  kesinlik  duyarlilik  f1_skor
 #     RastgeleOrman     0.833       0.885    0.859
 #        KararAgaci     0.786       0.844    0.814
 # LojistikRegresyon     0.599       0.854    0.704

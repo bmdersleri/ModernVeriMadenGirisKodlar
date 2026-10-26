@@ -1,7 +1,7 @@
-# market_basket_analiz.py — Blok 1: Sentetik market sepeti işlem verisi
+# market_basket_islem_verisi.py — Blok 1: Sentetik market sepeti işlem verisi
 # Her alt liste bir müşterinin tek bir ziyarette satın aldığı ürünleri temsil eder.
 # Veri, öğretim amaçlı elle kurgulanmıştır (kitabın Telco Churn veri setiyle
-# ilgisi yoktur).
+# ilgisi yoktur). Sonraki bloklar listeyi bu dosyadan içe aktarır.
 
 islemListesi = [
     ["ekmek", "sut", "yumurta"],
@@ -24,7 +24,8 @@ islemListesi = [
     ["ekmek", "tereyagi"],
 ]
 
-# Toplam işlem sayısı ileride destek hesaplarında payda olarak kullanılacak.
-toplamIslemSayisi = len(islemListesi)
-print(f"Toplam işlem sayısı: {toplamIslemSayisi}")
-# Çıktı: Toplam işlem sayısı: 18
+if __name__ == "__main__":
+    # Toplam işlem sayısı ileride destek hesaplarında payda olarak kullanılacak.
+    toplamIslemSayisi = len(islemListesi)
+    print(f"Toplam işlem sayısı: {toplamIslemSayisi}")
+    # Çıktı: Toplam işlem sayısı: 18

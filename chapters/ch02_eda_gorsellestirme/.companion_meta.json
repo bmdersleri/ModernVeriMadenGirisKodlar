@@ -14,6 +14,11 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "08_kova_sayisi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "ch02_eda_gorsellestirme_snippet_002.py": {
     "role": "example",
     "validation_mode": "runnable",
@@ -24,12 +29,27 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "09_log1p_donusumu.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "10_z_puani.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "04_korelasyon_analizi.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
   "ch02_eda_gorsellestirme_snippet_003.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "11_anscombe_dortlusu.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

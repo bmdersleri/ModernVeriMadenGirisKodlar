@@ -9,9 +9,5 @@ kafeVerisi = pd.DataFrame({
     "stok_tukendi": [False, True, False]
 })
 
-print(kafeVerisi.info())
+kafeVerisi.info()
 print(kafeVerisi.isna().sum())
-
-# Çıktı:
-# satis_adedi sütununda 1 eksik değer vardır.
-# stok_tukendi sütunu bool türündedir.

@@ -2,8 +2,12 @@ from pathlib import Path
 
 import optuna
 import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBClassifier
 
 optuna.logging.set_verbosity(optuna.logging.WARNING)
@@ -19,37 +23,63 @@ def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
     raise FileNotFoundError(f"'{dosya_adi}' datasets/ altında bulunamadı.")
 
 
-# Her deneme yalnızca eğitim verisinden öğrenir.
-# Doğrulama olasılıkları PR-AUC ile puanlanır.
-# random_state tekrar üretilebilir sonuçlar için sabittir.
-def amac_fonksiyonu(deneme, x_egitim, y_egitim, x_dogrulama, y_dogrulama):
+SAYISAL = ["tenure", "MonthlyCharges", "TotalCharges"]
+KATEGORIK = ["Contract", "InternetService", "TeknikDestek"]
+KATLAR = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+
+
+def pipeline_olustur(model) -> Pipeline:
+    on_isleme = ColumnTransformer([
+        ("sayisal", StandardScaler(), SAYISAL),
+        ("kategorik", OneHotEncoder(handle_unknown="ignore"), KATEGORIK),
+    ])
+    return Pipeline([("on_isleme", on_isleme), ("model", model)])
+
+
+def cv_pr_auc(boru_hatti, x, y) -> float:
+    return cross_val_score(boru_hatti, x, y, cv=KATLAR,
+                           scoring="average_precision").mean()
+
+
+# Her deneme yalnızca eğitim kümesinde 5 katlı CV ile puanlanır.
+# Test kümesi aramaya hiç girmez; seçilen model onu bir kez görür.
+def amac_fonksiyonu(deneme, x_egitim, y_egitim) -> float:
     model = XGBClassifier(
-        n_estimators=deneme.suggest_int("n_estimators", 100, 400),
-        max_depth=deneme.suggest_int("max_depth", 3, 8),
-        learning_rate=deneme.suggest_float("learning_rate", 0.02, 0.20),
-        subsample=deneme.suggest_float("subsample", 0.70, 1.00),
-        eval_metric="logloss",
-        random_state=42,
+        n_estimators=deneme.suggest_int("n_estimators", 50, 400),
+        max_depth=deneme.suggest_int("max_depth", 2, 6),
+        learning_rate=deneme.suggest_float("learning_rate", 0.01, 0.2, log=True),
+        subsample=deneme.suggest_float("subsample", 0.6, 1.0),
+        min_child_weight=deneme.suggest_int("min_child_weight", 1, 20),
+        eval_metric="logloss", random_state=42,
     )
-    model.fit(x_egitim, y_egitim)
-    olasiliklar = model.predict_proba(x_dogrulama)[:, 1]
-    return average_precision_score(y_dogrulama, olasiliklar)
+    return cv_pr_auc(pipeline_olustur(model), x_egitim, y_egitim)
+
 
 veri = pd.read_csv(veri_yolunu_bul("telco_churn_synthetic.csv"))
-hedef_dizisi = (veri["Churn"] == "Yes").astype(int)
-sayisal = veri[["tenure", "MonthlyCharges", "TotalCharges"]]
-kategorik = pd.get_dummies(veri[["Contract", "InternetService"]], drop_first=True)
-ozellik_matrisi = pd.concat([sayisal, kategorik], axis=1)
-
-x_egitim, x_dogrulama, y_egitim, y_dogrulama = train_test_split(
-    ozellik_matrisi, hedef_dizisi, test_size=0.3, stratify=hedef_dizisi, random_state=42
+hedef = (veri["Churn"] == "Yes").astype(int)
+x_egitim, x_test, y_egitim, y_test = train_test_split(
+    veri[SAYISAL + KATEGORIK], hedef, test_size=0.25, stratify=hedef,
+    random_state=42,
 )
 
-calisma = optuna.create_study(direction="maximize")
-calisma.optimize(
-    lambda deneme: amac_fonksiyonu(
-        deneme, x_egitim, y_egitim, x_dogrulama, y_dogrulama
-    ),
-    n_trials=5,
-)
-print(f"En iyi PR-AUC: {calisma.best_value:.3f}")
+ornekleyici = optuna.samplers.TPESampler(seed=42, n_startup_trials=3)
+calisma = optuna.create_study(direction="maximize", sampler=ornekleyici)
+calisma.optimize(lambda d: amac_fonksiyonu(d, x_egitim, y_egitim), n_trials=20)
+print(f"XGBoost en iyi CV PR-AUC: {calisma.best_value:.3f}")
+for ad, deger in calisma.best_params.items():
+    print(f"  {ad} = {round(deger, 3)}")
+
+taban = pipeline_olustur(LogisticRegression(max_iter=1000))
+taban_puani = cv_pr_auc(taban, x_egitim, y_egitim)
+print(f"Lojistik regresyon CV PR-AUC: {taban_puani:.3f}")
+
+# Seçim CV puanıyla yapılır; kazanan tüm eğitim kümesiyle yeniden eğitilir.
+if calisma.best_value > taban_puani:
+    secilen_ad = "XGBoost"
+    secilen = pipeline_olustur(XGBClassifier(
+        **calisma.best_params, eval_metric="logloss", random_state=42))
+else:
+    secilen_ad, secilen = "Lojistik regresyon", taban
+secilen.fit(x_egitim, y_egitim)
+test_puani = average_precision_score(y_test, secilen.predict_proba(x_test)[:, 1])
+print(f"Seçilen model: {secilen_ad}, test PR-AUC (tek ölçüm): {test_puani:.3f}")

@@ -1,4 +1,4 @@
-# Doğru: Çalışan yorumlayıcı açıkça raporlanır.
-import sys
-print(f"Yorumlayıcı: {sys.executable}")
-# Çıktı: .venv içeren yol görünmelidir.
+# Yanlış: Ortam klasörü vardır, ancak çalıştıran yorumlayıcı denetlenmez.
+print("Program çalıştı.")
+# Çıktı: Program çalıştı.
+# Sonuç: Yanlış ortamdaysanız paket hatası daha sonra ortaya çıkar.

@@ -1,5 +1,17 @@
-import random
+from pathlib import Path
+
 import pandas as pd
+
+
+def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
+    aday = Path.cwd()
+    for _ in range(en_fazla_derinlik):
+        olasi_yol = aday / "datasets" / dosya_adi
+        if olasi_yol.exists():
+            return olasi_yol
+        aday = aday.parent
+    raise FileNotFoundError(f"'{dosya_adi}' datasets/ altında bulunamadı.")
+
 
 # Sözleşme türüne göre churn oranı hesaplanır.
 # Yüzde değeri yöneticinin okuyabileceği biçime çevrilir.
@@ -12,14 +24,6 @@ def riskli_grubu_bul(veri_cercevesi: pd.DataFrame) -> pd.Series:
     print(f"En riskli grup: {oranlar.idxmax()}")
     return oranlar
 
-rastgele = random.Random(42)
-sozlesmeler = ["Month-to-month", "One year", "Two year"]
-agirliklar = [0.55, 0.25, 0.20]
-churn_olasiliklari = {"Month-to-month": 0.43, "One year": 0.11, "Two year": 0.03}
-kayitlar = []
-for _ in range(2000):
-    sozlesme = rastgele.choices(sozlesmeler, weights=agirliklar)[0]
-    churn = "Yes" if rastgele.random() < churn_olasiliklari[sozlesme] else "No"
-    kayitlar.append({"Contract": sozlesme, "Churn": churn})
-veri_cercevesi = pd.DataFrame(kayitlar)
+
+veri_cercevesi = pd.read_csv(veri_yolunu_bul("telco_churn_synthetic.csv"))
 riskli_grubu_bul(veri_cercevesi)

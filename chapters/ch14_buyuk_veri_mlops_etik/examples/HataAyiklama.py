@@ -1,4 +1,4 @@
-# File: HataAyiklama.python
+# File: HataAyiklama.py
 # Sayısal değer açıkça float türüne dönüştürülür.
 # Sıfır payda için güvenli sonuç üretilir.
 # Kişisel veri yerine anonim müşteri kodu kullanılır.
@@ -15,5 +15,3 @@ if kayma_farki > 10:
     print(f"UYARI: {musteri_kodu} segmentinde inceleme gerekli.")
 
 print(f"Risk oranı: {risk_orani_hesapla(3, 0):.2f}")
-# Çıktı: UYARI: M-1042 segmentinde inceleme gerekli.
-# Çıktı: Risk oranı: 0.00

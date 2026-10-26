@@ -19,4 +19,4 @@ else:
 print(f"Yorumlayıcı: {aktif_ortam}")
 
 # Çıktı: Hedef değerler uygundur.
-# Çıktı: Yorumlayıcı: .../.venv/.../python
+# Çıktı: Yorumlayıcı: C:\Users\ogrenci\vm-proje\.venv\Scripts\python.exe

@@ -1,4 +1,2 @@
-# Doğru: eşik ayrı bir doğrulama kümesinde seçilir,
-# test kümesi sadece son değerlendirme içindir
-enIyiEsik = esikTablosuValidation.loc[esikTablosuValidation["f1_skor"].idxmax(), "esik"]
-nihaiSkor = f1_score(yTest, (olasilikTahminleriTest >= enIyiEsik).astype(int))
+# Yanlış: dengesiz churn verisinde bazı katlarda hiç churn örneği kalmayabilir
+katlayici = KFold(n_splits=5, shuffle=True, random_state=50)

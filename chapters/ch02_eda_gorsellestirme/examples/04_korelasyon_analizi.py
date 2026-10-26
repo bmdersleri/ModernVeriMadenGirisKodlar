@@ -17,7 +17,7 @@ ogrenci_verisi = pd.DataFrame({
 korelasyon = ogrenci_verisi["calisma_saati"].corr(
     ogrenci_verisi["sinav_notu"]
 )
-print(f"Çalışma saati-not korelasyonu: {korelasyon:.2f}")
+print(f"Çalışma saati-not korelasyonu: {korelasyon:.3f}")
 
 sns.regplot(data=ogrenci_verisi, x="calisma_saati", y="sinav_notu")
 plt.title("Çalışma saati ve sınav notu ilişkisi")
@@ -25,4 +25,4 @@ plt.xlabel("Haftalık çalışma saati")
 plt.ylabel("Sınav notu")
 plt.show()
 
-# Çıktı: Pozitif ve güçlü bir ilişki görülür.
+# Çıktı: Çalışma saati-not korelasyonu: 0.995

@@ -1,7 +1,8 @@
-# Dogru: gurultu noktalarini analiz disi tut veya ayri raporla
-gurultusuzVeri = veriCercevesi[veriCercevesi["dbscan_etiket"] != -1]
-ortalamaDegerler = gurultusuzVeri.groupby("dbscan_etiket").mean()
-print(
-    "Gurultu nokta sayisi (ayri raporlandi):",
-    (veriCercevesi["dbscan_etiket"] == -1).sum(),
-)
+# Parça: veri, ölçeklenmiş sayısal bir özellik matrisidir.
+# Doğru: bir aralığı tarayıp karşılaştırmalı karar ver
+sonuclar = {}
+for kDegeri in range(2, 8):
+    model = KMeans(n_clusters=kDegeri, n_init=10, random_state=42)
+    etiketler = model.fit_predict(veri)
+    sonuclar[kDegeri] = silhouette_score(veri, etiketler)
+enIyiK = max(sonuclar, key=sonuclar.get)

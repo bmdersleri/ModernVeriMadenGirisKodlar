@@ -59,12 +59,12 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ChurnModelDebug.py": {
+  "ch10_gradyan_artirma_snippet_013.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ChurnModelFixed.py": {
+  "ch10_gradyan_artirma_snippet_014.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

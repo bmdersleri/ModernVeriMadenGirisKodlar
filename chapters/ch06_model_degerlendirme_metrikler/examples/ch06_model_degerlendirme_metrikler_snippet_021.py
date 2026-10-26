@@ -1,2 +1,2 @@
-# Yanlış: en iyi eşik, nihai test kümesinin kendisinde aranıyor
-enIyiEsik = esikTablosuTest.loc[esikTablosuTest["f1_skor"].idxmax(), "esik"]
+# Doğru: eğri çizimi için sürekli olasılık skorları gerekir
+fprDegerleri, tprDegerleri, _ = roc_curve(yTest, model.predict_proba(xTest)[:, 1])

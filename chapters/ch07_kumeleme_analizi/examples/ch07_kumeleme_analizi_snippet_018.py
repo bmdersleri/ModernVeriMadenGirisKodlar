@@ -1,3 +1,3 @@
-# Yanlis: standartlastirma olmadan eps secimi anlamsizdir
-dbscanModeli = DBSCAN(eps=0.3, min_samples=5)
-dbscanModeli.fit(hamVeri)  # ozellikler farkli olceklerde
+# Parça: birlesmeMatrisi, 5000 noktalı bir verinin linkage çıktısıdır.
+# Yanlış: 5000 nokta için tüm yaprakları göstermeye çalışmak
+dendrogram(birlesmeMatrisi)  # çok kalabalık, okunamaz

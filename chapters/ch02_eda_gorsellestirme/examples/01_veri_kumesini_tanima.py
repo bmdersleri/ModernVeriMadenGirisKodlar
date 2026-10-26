@@ -31,4 +31,4 @@ basarili_ogrenciler = ogrenci_verisi[
 ]
 print("\nBaşarılı öğrenci sayısı:", len(basarili_ogrenciler))
 
-# Çıktı: Eksik çalışma saati sayısı 1, başarılı öğrenci sayısı 4 olur.
+# Çıktı: Eksik çalışma saati sayısı 1, başarılı öğrenci sayısı 3 olur.

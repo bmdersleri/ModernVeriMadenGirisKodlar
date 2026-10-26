@@ -42,7 +42,7 @@ try:
     print(classification_report(test_etiketleri, tahminler, zero_division=0))
     yeni_yorum = ["bağlantı sorunu çözüldü destek ekibi çok ilgili"]
     print("Tahmin:", duygu_boru_hatti.predict(yeni_yorum)[0])
-    # Çıktı: precision, recall ve f1-score değerleri yazdırılır.
-    # Çıktı: Tahmin: 1
+    olasilik = duygu_boru_hatti.predict_proba(yeni_yorum)[0, 1]
+    print(f"p(olumlu) = {olasilik:.3f}")
 except ValueError as hata:
     print(f"Veri hatası: {hata}")

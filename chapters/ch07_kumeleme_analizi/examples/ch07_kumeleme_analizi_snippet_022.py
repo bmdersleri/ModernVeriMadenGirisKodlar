@@ -1,3 +1,5 @@
-# Yanlis: string kategorik degiskenler dogrudan KMeans'e verilemez
-kumeleme = KMeans(n_clusters=3)
-kumeleme.fit(telcoVerisi[["Contract", "MonthlyCharges"]])  # hata firlatir
+# Parça: veri, ölçeklenmiş sayısal bir özellik matrisidir.
+# Yanlış: eps çok küçük seçilmiş, sonuç kontrol edilmeden kullanılmış
+dbscanModeli = DBSCAN(eps=0.01, min_samples=5)
+etiketler = dbscanModeli.fit_predict(veri)
+# etiketlerin tamamı -1 olabilir, fark edilmedi

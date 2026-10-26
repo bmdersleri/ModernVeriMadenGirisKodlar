@@ -1,4 +1,4 @@
-# Dosya: ch11_temel_dengesiz_model.py
+# Dosya: 01_temel_dengesiz_model.py
 # Amaç: Yüksek doğruluğun azınlık sınıfını gizleyebileceğini göstermek.
 # Veri kümesi sentetiktir; gerçek müşteri kaybı oranına yakın kalibre edilmiştir.
 # Çıktılar, müşteri kaybı sınıfına göre yorumlanmalıdır.
@@ -39,5 +39,5 @@ tahminler = temel_model.predict(test_ozellikleri)
 
 print("Karışıklık matrisi:")
 print(confusion_matrix(test_hedefi, tahminler))
-print(classification_report(test_hedefi, tahminler, digits=3))
-# Çıktı: Doğruluk yüksek olsa bile sınıf 1 recall değeri düşük olabilir.
+# zero_division=0: hiç pozitif tahmin yoksa kesinlik 0 yazılır (0/0 tanımsızdır).
+print(classification_report(test_hedefi, tahminler, digits=3, zero_division=0))

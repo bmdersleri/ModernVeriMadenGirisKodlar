@@ -17,12 +17,12 @@ X_egitim, X_test, y_egitim, y_test = train_test_split(
     oznitelik_matrisi, churn_etiketi, test_size=0.3, random_state=11
 )
 
-# k-NN mesafe tabanli oldugu icin oznitelikleri ayni olcege getirmek ZORUNLUDUR
+# k-NN mesafe tabanlı olduğu için öznitelikler aynı ölçeğe getirilir
 olcekleyici = StandardScaler()
 X_egitim_olcekli = olcekleyici.fit_transform(X_egitim)
 X_test_olcekli = olcekleyici.transform(X_test)
 
-# Farkli k degerleri ve mesafe metrikleriyle dogrulugu karsilastiriyoruz
+# Farklı k değerleri ve mesafe metrikleriyle doğruluğu karşılaştırıyoruz
 k_degerleri = [1, 3, 5, 9, 15]
 for k in k_degerleri:
     model_oklid = KNeighborsClassifier(n_neighbors=k, metric="euclidean")
@@ -34,11 +34,11 @@ for k in k_degerleri:
     dogruluk_manhattan = accuracy_score(y_test, model_manhattan.predict(X_test_olcekli))
 
     print(
-        f"k={k:2d} | Oklid dogruluk: {dogruluk_oklid:.3f} | "
-        f"Manhattan dogruluk: {dogruluk_manhattan:.3f}"
+        f"k={k:2d} | Öklid doğruluk: {dogruluk_oklid:.3f} | "
+        f"Manhattan doğruluk: {dogruluk_manhattan:.3f}"
     )
-# Çıktı: k= 1 | Oklid dogruluk: 0.893 | Manhattan dogruluk: 0.893
-# Çıktı: k= 3 | Oklid dogruluk: 0.947 | Manhattan dogruluk: 0.947
-# Çıktı: k= 5 | Oklid dogruluk: 0.933 | Manhattan dogruluk: 0.947
-# Çıktı: k= 9 | Oklid dogruluk: 0.893 | Manhattan dogruluk: 0.920
-# Çıktı: k=15 | Oklid dogruluk: 0.907 | Manhattan dogruluk: 0.920
+# Çıktı: k= 1 | Öklid doğruluk: 0.893 | Manhattan doğruluk: 0.893
+# Çıktı: k= 3 | Öklid doğruluk: 0.947 | Manhattan doğruluk: 0.947
+# Çıktı: k= 5 | Öklid doğruluk: 0.933 | Manhattan doğruluk: 0.947
+# Çıktı: k= 9 | Öklid doğruluk: 0.893 | Manhattan doğruluk: 0.920
+# Çıktı: k=15 | Öklid doğruluk: 0.907 | Manhattan doğruluk: 0.920

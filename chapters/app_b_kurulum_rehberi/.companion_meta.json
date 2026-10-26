@@ -1,5 +1,5 @@
 {
-  "ortam_dogrulama.py": {
+  "python_surum_kontrolu.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
@@ -24,12 +24,12 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "OrtamDogrulamaUygulamasi.py": {
+  "ortam_dogrulama.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "app_b_kurulum_rehberi_snippet_007.py": {
+  "app_b_kurulum_rehberi_snippet_007.powershell": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
@@ -59,7 +59,7 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "app_b_kurulum_rehberi_snippet_013.py": {
+  "app_b_kurulum_rehberi_snippet_013.powershell": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
@@ -105,6 +105,11 @@
     "expected_error": false
   },
   "app_b_kurulum_rehberi_snippet_022.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "app_b_kurulum_rehberi_snippet_023.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
