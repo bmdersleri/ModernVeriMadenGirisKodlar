@@ -7,11 +7,12 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.naive_bayes import GaussianNB
 from sklearn.linear_model import LogisticRegression
+from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score
 
 
 class ChurnSiniflandiriciKarsilastirici:
-    """Dört sınıflandırıcıyı aynı veri kümesinde karşılaştıran mini uygulama."""
+    """Beş sınıflandırıcıyı aynı veri kümesinde karşılaştıran mini uygulama."""
 
     def __init__(self, rastgele_tohum=99):
         self.rastgele_tohum = rastgele_tohum
@@ -65,6 +66,10 @@ class ChurnSiniflandiriciKarsilastirici:
             "lojistik_regresyon": Pipeline([
                 ("olcekleme", StandardScaler()),
                 ("lojistik", LogisticRegression(random_state=tohum)),
+            ]),
+            "svm": Pipeline([
+                ("olcekleme", StandardScaler()),
+                ("svm", SVC(kernel="rbf", C=1.0, random_state=tohum)),
             ]),
         }
         return self
