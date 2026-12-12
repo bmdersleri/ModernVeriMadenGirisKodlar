@@ -102,3 +102,21 @@ datasets:
     sha256: null
     used_by:
       - ch12_metin_madenciligi_nlp
+
+  - id: telco_fatura_regresyon
+    title: Telco aylık fatura regresyon veri kümesi (sentetik, yazar tarafından üretilmiş)
+    description: >
+      1500 kurgusal müşteri; DataUsageGB, CallMinutes, NumServices, Contract,
+      InternetService, tenure girdileri ve hedef MonthlyCharges (TL/ay) sütunları.
+      `datasets/generate_telco_regresyon.py` ile tohum 42 kullanılarak üretilir.
+      Regresyon bölümü (ch06b) için bilerek eş olmayan varyans (gürültü beklenen
+      faturayla büyür), eğrisel ilişki (DataUsageGB'ye göre ikinci derece) ve çoklu
+      bağlantı (NumServices ile tenure arasında güçlü ilişki, VIF > 5) içerir.
+      Gerçek müşteri verisine dayanmaz.
+    candidate_sources: []
+    license: "Yok — sentetik, yazar tarafından oluşturuldu; lisans sorunu yok."
+    generator_script: datasets/generate_telco_regresyon.py
+    local_path: datasets/telco_fatura_regresyon.csv
+    sha256: bf7a221f76a73d08c5850a0f9dea05f01554b13b01f44e4c5ba388ffce478451
+    used_by:
+      - ch06b_regresyon_analizi
