@@ -110,7 +110,7 @@
     "expected_error": false
   },
   "OnIslemeDuzeltilmis.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

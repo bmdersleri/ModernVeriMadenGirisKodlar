@@ -130,7 +130,7 @@
     "expected_error": false
   },
   "ch06_model_degerlendirme_metrikler_snippet_027.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

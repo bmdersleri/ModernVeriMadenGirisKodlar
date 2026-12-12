@@ -75,7 +75,7 @@
     "expected_error": false
   },
   "ChurnDuzeltilmis.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

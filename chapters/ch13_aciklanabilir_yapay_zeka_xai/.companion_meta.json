@@ -60,7 +60,7 @@
     "expected_error": false
   },
   "HataAyiklamaDuzeltildi.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

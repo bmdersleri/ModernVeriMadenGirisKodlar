@@ -75,12 +75,12 @@
     "expected_error": false
   },
   "BirliktelikAnaliziHatali.py": {
-    "role": "example",
+    "role": "starter",
     "validation_mode": "runnable",
-    "expected_error": false
+    "expected_error": true
   },
   "BirliktelikAnaliziDuzeltilmis.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

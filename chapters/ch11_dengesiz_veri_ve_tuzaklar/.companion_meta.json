@@ -40,12 +40,12 @@
     "expected_error": false
   },
   "ch11_dengesiz_veri_ve_tuzaklar_snippet_009.py": {
-    "role": "example",
+    "role": "starter",
     "validation_mode": "runnable",
-    "expected_error": false
+    "expected_error": true
   },
   "ch11_dengesiz_veri_ve_tuzaklar_snippet_010.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

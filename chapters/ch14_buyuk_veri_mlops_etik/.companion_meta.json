@@ -35,7 +35,7 @@
     "expected_error": false
   },
   "HataAyiklama.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

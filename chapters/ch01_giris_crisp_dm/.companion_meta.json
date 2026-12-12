@@ -85,7 +85,7 @@
     "expected_error": false
   },
   "KafeAnalizi.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   },

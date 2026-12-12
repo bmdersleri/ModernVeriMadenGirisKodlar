@@ -150,7 +150,7 @@
     "expected_error": false
   },
   "ch07_kumeleme_analizi_snippet_031.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

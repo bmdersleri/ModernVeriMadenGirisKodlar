@@ -60,12 +60,12 @@
     "expected_error": false
   },
   "ch10_gradyan_artirma_snippet_013.py": {
-    "role": "example",
+    "role": "starter",
     "validation_mode": "runnable",
-    "expected_error": false
+    "expected_error": true
   },
   "ch10_gradyan_artirma_snippet_014.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }

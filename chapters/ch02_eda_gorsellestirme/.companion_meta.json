@@ -70,7 +70,7 @@
     "expected_error": false
   },
   "07_eda_hata_ayiklama.py": {
-    "role": "example",
+    "role": "solution",
     "validation_mode": "runnable",
     "expected_error": false
   }
