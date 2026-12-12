@@ -1,4 +1,4 @@
-# Bölüm: Topluluk Öğrenmesi (Ensemble): Bagging ve Random Forest
+# Bölüm: Topluluk Öğrenmesi: Bagging ve Rastgele Orman
 
 **Bölüm Kimliği:** `ch09_topluluk_ogrenmesi`
 

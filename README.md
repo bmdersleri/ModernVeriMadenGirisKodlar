@@ -46,7 +46,7 @@ chmod +x test.sh
 - [`ch06_model_degerlendirme_metrikler`](chapters/ch06_model_degerlendirme_metrikler/README.md) — Model Değerlendirme, Çapraz Doğrulama ve Metrikler
 - [`ch07_kumeleme_analizi`](chapters/ch07_kumeleme_analizi/README.md) — Kümeleme Analizi: K-Means, Hiyerarşik Kümeleme ve DBSCAN
 - [`ch08_birliktelik_kurallari`](chapters/ch08_birliktelik_kurallari/README.md) — Birliktelik Kuralı Madenciliği: Apriori ve FP-Growth
-- [`ch09_topluluk_ogrenmesi`](chapters/ch09_topluluk_ogrenmesi/README.md) — Topluluk Öğrenmesi (Ensemble): Bagging ve Random Forest
+- [`ch09_topluluk_ogrenmesi`](chapters/ch09_topluluk_ogrenmesi/README.md) — Topluluk Öğrenmesi: Bagging ve Rastgele Orman
 - [`ch10_gradyan_artirma`](chapters/ch10_gradyan_artirma/README.md) — İleri Gradyan Artırma: XGBoost, LightGBM ve Optimizasyon
 - [`ch11_dengesiz_veri_ve_tuzaklar`](chapters/ch11_dengesiz_veri_ve_tuzaklar/README.md) — Dengesiz Veri Kümeleri ve Gerçek Dünya Veri Tuzakları
 - [`ch12_metin_madenciligi_nlp`](chapters/ch12_metin_madenciligi_nlp/README.md) — Metin Madenciliğine Giriş: TF-IDF ve Duygu Analizi
