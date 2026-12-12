@@ -1,6 +1,8 @@
 # fatura_regresyon_miniapp.py
 # Telco aylık faturası için uçtan uca regresyon: modelleri CV ile karşılaştır, testi bir kez aç
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -11,6 +13,17 @@ from sklearn.model_selection import GridSearchCV, KFold, cross_val_score, train_
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, PolynomialFeatures, StandardScaler
 from sklearn.tree import DecisionTreeRegressor
+
+
+def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
+    aday = Path.cwd()
+    for _ in range(en_fazla_derinlik):
+        olasi_yol = aday / "datasets" / dosya_adi
+        if olasi_yol.exists():
+            return olasi_yol
+        aday = aday.parent
+    raise FileNotFoundError(f"'{dosya_adi}' datasets/ altında bulunamadı.")
+
 
 SEED = 42
 NUMERIC = ["DataUsageGB", "CallMinutes", "NumServices", "tenure"]
@@ -49,7 +62,7 @@ def build_models():
 
 
 def main():
-    df = pd.read_csv("datasets/telco_fatura_regresyon.csv")
+    df = pd.read_csv(veri_yolunu_bul("telco_fatura_regresyon.csv"))
     X, y = df[NUMERIC + CATEGORICAL], df["MonthlyCharges"]
     # 1) Dış test baştan ayrılır; seçim bitene kadar kullanılmaz
     X_dev, X_test, y_dev, y_test = train_test_split(X, y, test_size=0.2, random_state=SEED)

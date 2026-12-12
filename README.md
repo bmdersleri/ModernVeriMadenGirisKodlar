@@ -46,7 +46,7 @@ Klasör adları bölüm numarasını değil, ilk sürümdeki sırayı izler.
 - [`ch04_boyut_indirgeme_ozellik_muhendisligi`](chapters/ch04_boyut_indirgeme_ozellik_muhendisligi/README.md) — Özellik Mühendisliği ve Boyut İndirgeme
 - [`ch05_siniflandirma_temelleri`](chapters/ch05_siniflandirma_temelleri/README.md) — Sınıflandırmaya Giriş: Karar Ağaçları, k-NN, Naive Bayes ve SVM
 - [`ch06_model_degerlendirme_metrikler`](chapters/ch06_model_degerlendirme_metrikler/README.md) — Model Değerlendirme, Çapraz Doğrulama ve Metrikler
-- [`ch06b_regresyon_analizi`](chapters/ch06b_regresyon_analizi/README.md) — Bölüm 7: Regresyon Analizi: Doğrusal Regresyon, Düzenlileştirme ve Regresyon Ağaçları
+- [`ch06b_regresyon_analizi`](chapters/ch06b_regresyon_analizi/README.md) — Regresyon Analizi: Doğrusal Regresyon, Düzenlileştirme ve Regresyon Ağaçları
 - [`ch07_kumeleme_analizi`](chapters/ch07_kumeleme_analizi/README.md) — Kümeleme Analizi: K-Means, Hiyerarşik Kümeleme ve DBSCAN
 - [`ch08_birliktelik_kurallari`](chapters/ch08_birliktelik_kurallari/README.md) — Birliktelik Kuralı Madenciliği: Apriori ve FP-Growth
 - [`ch09_topluluk_ogrenmesi`](chapters/ch09_topluluk_ogrenmesi/README.md) — Topluluk Öğrenmesi: Bagging ve Rastgele Orman

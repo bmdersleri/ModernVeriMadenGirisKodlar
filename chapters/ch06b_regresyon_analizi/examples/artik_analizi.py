@@ -1,6 +1,8 @@
 # artik_analizi.py
 # OLS artıklarını sayılarla incele: eş varyans, eğrisellik, normallik, VIF ve etkili gözlem
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -9,7 +11,18 @@ from sklearn.linear_model import LinearRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-df = pd.read_csv("datasets/telco_fatura_regresyon.csv")
+
+def veri_yolunu_bul(dosya_adi: str, en_fazla_derinlik: int = 6) -> Path:
+    aday = Path.cwd()
+    for _ in range(en_fazla_derinlik):
+        olasi_yol = aday / "datasets" / dosya_adi
+        if olasi_yol.exists():
+            return olasi_yol
+        aday = aday.parent
+    raise FileNotFoundError(f"'{dosya_adi}' datasets/ altında bulunamadı.")
+
+
+df = pd.read_csv(veri_yolunu_bul("telco_fatura_regresyon.csv"))
 numeric_cols = ["DataUsageGB", "CallMinutes", "NumServices", "tenure"]
 categorical_cols = ["Contract", "InternetService"]
 X = df[numeric_cols + categorical_cols]
