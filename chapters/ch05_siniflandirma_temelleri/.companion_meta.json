@@ -123,5 +123,15 @@
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
+  },
+  "svm_temel_kullanim.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
+  "svm_hiperparametre_taramasi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
   }
 }

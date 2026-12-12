@@ -37,13 +37,16 @@ chmod +x test.sh
 
 ## Bölüm Dizini
 
+Klasör adları bölüm numarasını değil, ilk sürümdeki sırayı izler.
+
 - [`on_soz_nasil_kullanmali`](chapters/on_soz_nasil_kullanmali/README.md) — Bu Kitabı Nasıl Kullanmalı?
 - [`ch01_giris_crisp_dm`](chapters/ch01_giris_crisp_dm/README.md) — Modern Veri Madenciliğine Giriş ve CRISP-DM Metodolojisi
 - [`ch02_eda_gorsellestirme`](chapters/ch02_eda_gorsellestirme/README.md) — Keşifçi Veri Analizi (EDA) ve İstatistiksel Görselleştirme
 - [`ch03_veri_on_isleme`](chapters/ch03_veri_on_isleme/README.md) — Veri Ön İşleme: Eksik Veriler, Aykırı Değerler ve Dönüştürme
 - [`ch04_boyut_indirgeme_ozellik_muhendisligi`](chapters/ch04_boyut_indirgeme_ozellik_muhendisligi/README.md) — Özellik Mühendisliği ve Boyut İndirgeme
-- [`ch05_siniflandirma_temelleri`](chapters/ch05_siniflandirma_temelleri/README.md) — Sınıflandırmaya Giriş: Karar Ağaçları, k-NN ve Naive Bayes
+- [`ch05_siniflandirma_temelleri`](chapters/ch05_siniflandirma_temelleri/README.md) — Sınıflandırmaya Giriş: Karar Ağaçları, k-NN, Naive Bayes ve SVM
 - [`ch06_model_degerlendirme_metrikler`](chapters/ch06_model_degerlendirme_metrikler/README.md) — Model Değerlendirme, Çapraz Doğrulama ve Metrikler
+- [`ch06b_regresyon_analizi`](chapters/ch06b_regresyon_analizi/README.md) — Bölüm 7: Regresyon Analizi: Doğrusal Regresyon, Düzenlileştirme ve Regresyon Ağaçları
 - [`ch07_kumeleme_analizi`](chapters/ch07_kumeleme_analizi/README.md) — Kümeleme Analizi: K-Means, Hiyerarşik Kümeleme ve DBSCAN
 - [`ch08_birliktelik_kurallari`](chapters/ch08_birliktelik_kurallari/README.md) — Birliktelik Kuralı Madenciliği: Apriori ve FP-Growth
 - [`ch09_topluluk_ogrenmesi`](chapters/ch09_topluluk_ogrenmesi/README.md) — Topluluk Öğrenmesi: Bagging ve Rastgele Orman

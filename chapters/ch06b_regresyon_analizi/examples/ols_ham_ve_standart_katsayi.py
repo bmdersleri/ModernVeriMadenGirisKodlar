@@ -1,0 +1,58 @@
+# ols_ham_ve_standart_katsayi.py
+# Telco fatura verisinde OLS: ham ve standartlaştırılmış katsayılar, R² ve düzeltilmiş R²
+
+import numpy as np
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score, root_mean_squared_error
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+
+df = pd.read_csv("datasets/telco_fatura_regresyon.csv")
+numeric_cols = ["DataUsageGB", "CallMinutes", "NumServices", "tenure"]
+categorical_cols = ["Contract", "InternetService"]
+X = df[numeric_cols + categorical_cols]
+y = df["MonthlyCharges"]
+print(f"Gözlem sayısı: {len(df)}, hedef ortalaması: {y.mean():.2f} TL, std: {y.std():.2f} TL")
+
+
+def build_pipeline(scale_numeric):
+    numeric_step = StandardScaler() if scale_numeric else "passthrough"
+    pre = ColumnTransformer([
+        ("num", numeric_step, numeric_cols),
+        ("cat", OneHotEncoder(drop="first", sparse_output=False), categorical_cols),
+    ])
+    return Pipeline([("pre", pre), ("ols", LinearRegression())])
+
+
+raw_model = build_pipeline(scale_numeric=False).fit(X, y)
+std_model = build_pipeline(scale_numeric=True).fit(X, y)
+names = [n.split("__", 1)[1] for n in raw_model.named_steps["pre"].get_feature_names_out()]
+table = pd.DataFrame({
+    "ham katsayı": raw_model.named_steps["ols"].coef_,
+    "std. katsayı": std_model.named_steps["ols"].coef_,
+}, index=names).round(2)
+print(f"Kesim (ham model): {raw_model.named_steps['ols'].intercept_:.2f} TL")
+print(table.to_string())
+
+pred = raw_model.predict(X)
+r2 = r2_score(y, pred)
+n, p = len(y), len(names)
+adj_r2 = 1 - (1 - r2) * (n - 1) / (n - p - 1)
+print(f"R² = {r2:.4f}, düzeltilmiş R² = {adj_r2:.4f}, RMSE = {root_mean_squared_error(y, pred):.2f} TL")
+print("İki modelin tahminleri aynı mı:", np.allclose(pred, std_model.predict(X)))
+# Çıktı:
+# Gözlem sayısı: 1500, hedef ortalaması: 240.90 TL, std: 115.69 TL
+# Kesim (ham model): 73.87 TL
+#                              ham katsayı  std. katsayı
+# DataUsageGB                         6.22        101.77
+# CallMinutes                         0.05          5.67
+# NumServices                         7.76         14.13
+# tenure                             -0.77        -16.00
+# Contract_One year                 -24.87        -24.87
+# Contract_Two year                 -43.39        -43.39
+# InternetService_Fiber optic        53.24         53.24
+# InternetService_No                 21.84         21.84
+# R² = 0.8695, düzeltilmiş R² = 0.8688, RMSE = 41.77 TL
+# İki modelin tahminleri aynı mı: True
