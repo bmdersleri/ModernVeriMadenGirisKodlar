@@ -1,5 +1,5 @@
 # Ürün adlarındaki yazım farkları düzeltilir.
-# Boş satış değerleri tespit edilir.
+# Boş satış değerleri silinmez, sıfırla da doldurulmaz; bayrak sütunuyla işaretlenir.
 # Temizlenen veri analiz için ayrı değişkende saklanır.
 
 hamVeri = pd.DataFrame({
@@ -9,12 +9,12 @@ hamVeri = pd.DataFrame({
 
 temizVeri = hamVeri.copy()
 temizVeri["urun"] = temizVeri["urun"].str.strip().str.title()
-temizVeri["satis_adedi"] = temizVeri["satis_adedi"].fillna(0)
+temizVeri["satis_eksik"] = temizVeri["satis_adedi"].isna()
 
 print(temizVeri)
 
 # Çıktı:
-#       urun  satis_adedi
-# 0    Kahve         80.0
-# 1    Kahve          0.0
-# 2  Sandvic         35.0
+#       urun  satis_adedi  satis_eksik
+# 0    Kahve         80.0        False
+# 1    Kahve          NaN         True
+# 2  Sandvic         35.0        False

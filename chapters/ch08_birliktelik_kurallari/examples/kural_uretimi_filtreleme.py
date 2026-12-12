@@ -9,8 +9,8 @@ sikKumeler = fpgrowth(islemMatrisi, min_support=0.2, use_colnames=True)
 kurallar = association_rules(sikKumeler, metric="confidence", min_threshold=0.5)
 print(f"Toplam üretilen kural sayısı: {len(kurallar)}")
 
-# Yalnızca bağımsızlıktan belirgin biçimde sapan (lift'i 1'in belirgin
-# üzerinde olan) kuralları tut; eşit lift'te güveni yüksek olan önce gelir.
+# Yalnızca lift'i 1.1 eşiğini aşan kuralları tut (eşik bir uzlaşımdır,
+# anlamlılık testi değildir); eşit lift'te güveni yüksek olan önce gelir.
 anlamliKurallar = kurallar[kurallar["lift"] > 1.1].sort_values(
     ["lift", "confidence"], ascending=False
 )

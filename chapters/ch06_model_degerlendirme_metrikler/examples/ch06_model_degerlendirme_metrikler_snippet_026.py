@@ -9,7 +9,7 @@ def modelDegerlendir(model, xVeri, yEtiket, xTest, yTest):
     model.fit(xVeri, yEtiket)
     tahmin = model.predict(xTest)
 
-    # Karmaşıklık matrisi hesapla (satır/sütun sırası ters verildi)
+    # Karışıklık matrisi hesapla (satır/sütun sırası ters verildi)
     matris = confusion_matrix(tahmin, yTest)
 
     # Kesinlik ve duyarlılık hesapla

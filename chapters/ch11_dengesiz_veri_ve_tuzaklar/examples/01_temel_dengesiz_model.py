@@ -1,6 +1,7 @@
 # Dosya: 01_temel_dengesiz_model.py
 # Amaç: Yüksek doğruluğun azınlık sınıfını gizleyebileceğini göstermek.
-# Veri kümesi sentetiktir; gerçek müşteri kaybı oranına yakın kalibre edilmiştir.
+# Veri kümesi sentetiktir; dengesizliğin etkisini göstermek için bilerek
+# şiddetlendirilmiş bir varyanttır (ana Telco verisinde oran ~%26,5).
 # Çıktılar, müşteri kaybı sınıfına göre yorumlanmalıdır.
 
 from pathlib import Path

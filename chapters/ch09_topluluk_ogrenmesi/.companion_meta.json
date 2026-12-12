@@ -29,6 +29,11 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
+  "stacking_ornegi.py": {
+    "role": "example",
+    "validation_mode": "runnable",
+    "expected_error": false
+  },
   "EnsembleMiniApp.py": {
     "role": "solution",
     "validation_mode": "runnable",
@@ -39,12 +44,12 @@
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ch09_topluluk_ogrenmesi_snippet_009.py": {
+  "ch09_topluluk_ogrenmesi_snippet_010.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false
   },
-  "ch09_topluluk_ogrenmesi_snippet_010.py": {
+  "ch09_topluluk_ogrenmesi_snippet_011.py": {
     "role": "example",
     "validation_mode": "runnable",
     "expected_error": false

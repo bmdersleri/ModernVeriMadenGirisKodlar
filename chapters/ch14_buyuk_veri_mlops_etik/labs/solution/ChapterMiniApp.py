@@ -20,7 +20,8 @@ class ChurnIzlemeSistemi:
         self.tahmin_kayitlari = []
 
     def tahmin_ekle(self, musteri: Musteri, olasilik: float, gercek: int) -> None:
-        tahmin = int(olasilik >= 0.50)
+        # Karar eşiği: Ek A'da eğitim OOF olasılıklarıyla seçilen 0.20.
+        tahmin = int(olasilik >= 0.20)
         self.tahmin_kayitlari.append({
             "grup": musteri.grup,
             "tahmin": tahmin,
@@ -47,9 +48,9 @@ class ChurnIzlemeSistemi:
             )
 
 def main() -> None:
-    sistem = ChurnIzlemeSistemi("churn-xgb-1.2.0", kayma_esigi=8.0)
+    sistem = ChurnIzlemeSistemi("churn-logreg-1.2.0", kayma_esigi=8.0)
     sistem.tahmin_ekle(Musteri("M-1042", 79.9, "A"), 0.78, 1)
-    sistem.tahmin_ekle(Musteri("M-2077", 54.0, "B"), 0.42, 0)
+    sistem.tahmin_ekle(Musteri("M-2077", 54.0, "B"), 0.12, 0)
 
     kayma_var = sistem.kayma_kontrolu([45, 51, 54], [65, 71, 78])
     sistem.adillik_kontrolu()

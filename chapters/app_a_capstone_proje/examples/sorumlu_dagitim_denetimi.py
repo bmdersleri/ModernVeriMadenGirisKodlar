@@ -29,7 +29,7 @@ def psi(beklenen, gozlenen, bolme: int = 10, eps: float = 1e-4) -> float:
     sinirlar[0], sinirlar[-1] = -np.inf, np.inf
     p = np.histogram(beklenen, sinirlar)[0] / len(beklenen)
     q = np.histogram(gozlenen, sinirlar)[0] / len(gozlenen)
-    p, q = np.clip(p, eps, None), np.clip(q, eps, None)  # boş bölme için ε
+    q = np.where(q > 0, q, eps)  # boş bölmede q yerine ε (Bölüm 14 kuralı)
     return float(np.sum((q - p) * np.log(q / p)))
 
 
@@ -47,7 +47,7 @@ model = Pipeline([("on_isleme", on_isleme),
                   ("model", LogisticRegression(max_iter=1000))])
 model.fit(x_egitim, y_egitim)
 
-# 1) Adalet: veride korunan özellik yok; sözleşme türü vekil gruptur.
+# 1) Adillik: veride korunan özellik yok; sözleşme türü vekil (proxy) değişkendir.
 karar = model.predict_proba(x_test)[:, 1] >= ESIK
 grup = np.where(x_test["Contract"] == "Month-to-month", "Aylık", "Taahhütlü")
 tablo = pd.DataFrame({"grup": grup, "karar": karar, "gercek": y_test.to_numpy()})

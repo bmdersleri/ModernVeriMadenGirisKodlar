@@ -1,5 +1,5 @@
 # karmasiklik_matrisi_hesaplama.py
-# Churn benzeri sentetik veride karmaşıklık matrisi hesaplama ve yorumlama
+# Churn benzeri sentetik veride karışıklık matrisi hesaplama ve yorumlama
 
 from sklearn.datasets import make_classification
 from sklearn.linear_model import LogisticRegression
@@ -25,7 +25,7 @@ model = LogisticRegression(max_iter=500)
 model.fit(xEgitim, yEgitim)
 tahminEtiketleri = model.predict(xTest)
 
-# Karmaşıklık matrisini hesapla: satır=gerçek, sütun=tahmin
+# Karışıklık matrisini hesapla: satır=gerçek, sütun=tahmin
 karmasiklikMatrisi = confusion_matrix(yTest, tahminEtiketleri)
 gercekNegatif, yanlisPozitif, yanlisNegatif, gercekPozitif = karmasiklikMatrisi.ravel()
 

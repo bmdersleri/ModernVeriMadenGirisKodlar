@@ -21,4 +21,4 @@ def tahmin_kaydi_ekle(musteri_no: str, olasilik: float, model_surumu: str) -> No
     print(f"Kayıt eklendi: {kayit['model_surumu']}")
     print(f"Tahmin günlüğü güncellendi: {gunluk_yolu.name}")
 
-tahmin_kaydi_ekle("M-1042", 0.782, "churn-xgb-1.2.0")
+tahmin_kaydi_ekle("M-1042", 0.782, "churn-logreg-1.2.0")

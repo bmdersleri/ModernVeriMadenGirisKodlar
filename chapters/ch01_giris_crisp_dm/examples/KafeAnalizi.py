@@ -8,7 +8,7 @@ import pandas as pd
 satisVerisi = pd.DataFrame({"sinav": [True, False, True], "adet": [90, "100", None]})
 satisVerisi["adet"] = pd.to_numeric(satisVerisi["adet"], errors="coerce")
 
-sinavVerisi = satisVerisi[satisVerisi["sinav"] == True]
+sinavVerisi = satisVerisi[satisVerisi["sinav"]]
 ortalama = sinavVerisi["adet"].dropna().mean()
 
 print(f"Ortalama: {ortalama}")

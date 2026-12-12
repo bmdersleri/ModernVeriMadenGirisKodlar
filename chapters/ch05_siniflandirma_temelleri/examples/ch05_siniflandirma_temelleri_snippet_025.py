@@ -23,7 +23,7 @@ X_egitim, X_test, y_egitim, y_test = train_test_split(
 
 olcekleyici = StandardScaler()
 X_egitim_olcekli = olcekleyici.fit_transform(X_egitim)
-# Test verisine yalnızca transform uygulanıyor, veri sızıntısı önlendi
+# Test verisine yalnızca transform uygulanıyor; eğitimde öğrenilen ölçek korunur
 X_test_olcekli = olcekleyici.transform(X_test)
 
 # k değeri geçerli bir pozitif tam sayı olarak düzeltildi

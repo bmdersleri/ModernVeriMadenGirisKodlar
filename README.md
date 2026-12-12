@@ -18,7 +18,7 @@ Bu depo, **Modern Veri Madenciliğine Giriş** kitabındaki tüm kod örneklerin
 
 ### Gereksinimler
 - Python 3.12 veya üstü (kitaptaki kodlar Python 3.13 ile denenmiştir)
-- Paketler: `uv add pandas numpy scikit-learn imbalanced-learn xgboost lightgbm optuna shap lime mlxtend matplotlib seaborn jupyterlab ipykernel` (ayrıntı: Ek B) ya da `pip install -r requirements.txt`
+- Paketler: `uv add pandas numpy scipy scikit-learn imbalanced-learn xgboost lightgbm optuna shap lime mlxtend matplotlib seaborn jupyterlab ipykernel` (ayrıntı: Ek B) ya da `pip install -r requirements.txt`
 - Veri kümeleri `datasets/` klasöründedir; kodlar bu klasörü bulundukları klasörden yukarı doğru arar.
 
 ### Doğrulama ve Test

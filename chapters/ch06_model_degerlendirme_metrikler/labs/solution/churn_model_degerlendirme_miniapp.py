@@ -12,7 +12,7 @@ from sklearn.metrics import (
 
 
 class ChurnModelDegerlendirici:
-    """Churn modelini karmaşıklık matrisinden eşik seçimine kadar değerlendirir.
+    """Churn modelini karışıklık matrisinden eşik seçimine kadar değerlendirir.
 
     Eşik doğrulama kümesinde seçilir; dış test yalnız son raporda kullanılır.
     """
@@ -31,7 +31,7 @@ class ChurnModelDegerlendirici:
         olasilik = self.model.predict_proba(xDogrulama)[:, 1]
         tahmin = (olasilik >= 0.5).astype(int)
 
-        # 2) Doğrulamada karmaşıklık matrisi, kesinlik, duyarlılık, F1 (eşik 0.5)
+        # 2) Doğrulamada karışıklık matrisi, kesinlik, duyarlılık, F1 (eşik 0.5)
         self.sonuclar["karmasiklik_matrisi"] = confusion_matrix(yDogrulama, tahmin)
         self.sonuclar["kesinlik_05"] = precision_score(yDogrulama, tahmin)
         self.sonuclar["duyarlilik_05"] = recall_score(yDogrulama, tahmin)

@@ -1,2 +1,2 @@
-# Parça — Doğru: frozenset ile karşılaştırma yapılıyor
-hedefKural = kurallar[kurallar["antecedents"] == frozenset({"ekmek"})]
+# Parça — Yanlış: antecedents sütunu frozenset olduğu hâlde string eşitliği deneniyor
+hedefKural = kurallar[kurallar["antecedents"] == "ekmek"]

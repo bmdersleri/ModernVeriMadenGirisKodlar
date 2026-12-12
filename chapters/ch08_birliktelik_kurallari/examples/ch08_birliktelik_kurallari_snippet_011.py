@@ -1,2 +1,5 @@
-# Parça — Yanlış: büyük bir veri kümesinde çok düşük eşik, aday patlamasına yol açar
-sikKumeler = apriori(buyukIslemMatrisi, min_support=0.001, use_colnames=True)
+# Parça — Doğru: güven eşiğini geçen kurallar ayrıca lift ile süzülüyor
+kurallar = association_rules(sikKumeler, metric="confidence", min_threshold=0.5)
+anlamliKurallar = kurallar[kurallar["lift"] > 1.1]
+enIyiKural = anlamliKurallar.sort_values("lift", ascending=False).iloc[0]
+print(f"En iyi kural: {enIyiKural['antecedents']} -> {enIyiKural['consequents']}")

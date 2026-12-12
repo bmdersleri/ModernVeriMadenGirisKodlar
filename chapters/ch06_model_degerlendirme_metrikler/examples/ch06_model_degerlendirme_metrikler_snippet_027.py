@@ -10,7 +10,7 @@ def modelDegerlendir(model, xVeri, yEtiket, xTest, yTest):
     tahmin = model.predict(xTest)
     olasilikTahmin = model.predict_proba(xTest)[:, 1]
 
-    # Karmaşıklık matrisi: (gerçek, tahmin) sırası doğru
+    # Karışıklık matrisi: (gerçek, tahmin) sırası doğru
     matris = confusion_matrix(yTest, tahmin)
 
     # Kesinlik ve duyarlılık

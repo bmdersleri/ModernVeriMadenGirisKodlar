@@ -22,7 +22,7 @@ class KumelemeAnaliziUygulamasi:
         self.olceklenmisVeri = None
 
     def on_isle(self):
-        # Sayısal kolonları standartlaştır, kümeleme için hazırla
+        # Sayısal sütunları standartlaştır, kümeleme için hazırla
         olcekleyici = StandardScaler()
         self.olceklenmisVeri = olcekleyici.fit_transform(
             self.veri[self.sayisalKolonlar]

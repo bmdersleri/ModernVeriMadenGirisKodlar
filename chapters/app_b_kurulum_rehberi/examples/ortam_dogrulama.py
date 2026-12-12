@@ -8,6 +8,7 @@ import sys
 ZORUNLU_PAKETLER = {
     "pandas": "pandas",
     "numpy": "numpy",
+    "scipy": "scipy",
     "scikit-learn": "sklearn",
     "imbalanced-learn": "imblearn",
     "xgboost": "xgboost",

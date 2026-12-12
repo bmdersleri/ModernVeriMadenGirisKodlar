@@ -1,7 +1,8 @@
 # File: HataAyiklama.py
 # Sayısal değer açıkça float türüne dönüştürülür.
 # Sıfır payda için güvenli sonuç üretilir.
-# Kişisel veri yerine anonim müşteri kodu kullanılır.
+# Açık telefon numarası yerine takma adlı (pseudonymous) müşteri kodu
+# kullanılır; bu kod KVKK bakımından hâlâ kişisel veridir.
 
 def risk_orani_hesapla(olumlu_sayi: int, toplam_sayi: int) -> float:
     if toplam_sayi == 0:
